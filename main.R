@@ -9,10 +9,9 @@ list.files(path = 'R',
   purrr::walk(source)
 
 # Instellingen -----------------------------------------------------------
-
+MIN_CELL_N <- 5
+MIN_SUBGROUP_N <- 30
 
 # Rapportages genereren en opslaan ---------------------------------------
-run_report_pipeline(config_path = CONFIG_PATH)
-
-
+run_report_pipeline(config_path = CONFIG_PATH) |> View()
 
