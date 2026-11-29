@@ -21,6 +21,9 @@
 # RStudio files
 .Rproj.user/
 
+# VS Code
+.vscode/
+
 # produced vignettes
 vignettes/*.html
 vignettes/*.pdf

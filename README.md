@@ -93,3 +93,7 @@ De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt hoe gewog
 | `indicator` | Gebruik `weegfactor_indicator` zoals opgegeven in de slides-sheet |
 | `ongewogen` | Geen weging |
 
+## Kolommen resultatentabel
+
+variabele, waarde, waarde_label, gebied_variabele, gebied_waarde, gebied_waarde_label,
+uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted
