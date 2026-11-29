@@ -28,15 +28,33 @@ get_weergave <- function(weergave_df, slide_id, placeholder_id) {
 }
 
 
+build_ms_barchart <- function(data) {
+  
+  has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
+  
+  groups <- if (has_uitsplitsing) unique(data$uitsplitsing_waarde_label) else unique(data$gebied_waarde_label)
 
+  mschart::ms_barchart(
+    data,
+    x = "waarde_label",
+    y = "pct",
+    group = if (has_uitsplitsing) "uitsplitsing_waarde_label" else "gebied_waarde_label"
+  ) |>
+  mschart::chart_data_fill(
+    values = setNames(COLOR_PALETTE[seq_along(groups)], groups)
+  ) |>
+  apply_chart_style(
+    graphtitle        = "Test",
+    ticklabelposition = "low",
+    ylimit            = 1,
+    datalabels        = TRUE,
+    labelposition     = "outEnd",
+    chartdirection    = "vertical"
+  )
+}
 
-  config <- load_config(CONFIG_PATH)
-  required_variables <- get_required_variables(config)
-  validate_all_data_files(config, required_variables, DATA_DIR)
-  data_list <- load_all_data(config, required_variables, DATA_DIR)
-  computation_plan <- create_computation_plan(config)
-  counts <- compute_all_counts(data_list, computation_plan)
-  results <- compute_all_percentages(counts)
 
 get_report_counts(results, config$gebiedsniveaus, "Zandwijk") |>
-  get_slide_data(config$slides, "Variant 1", "Staafgrafiek 2")
+  get_slide_data(config$slides, "Variant 1", "Staafgrafiek 6") |>
+  build_ms_barchart() |>
+  print(preview = TRUE)

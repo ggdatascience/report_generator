@@ -1,5 +1,5 @@
 # Packages die geinstalleerd moeten zijn om het script uit te kunnen voeren
-REQUIRED_PACKAGES <- c("cli", "dplyr", "haven", "officer", "purrr", "rlang", "readxl", "stringr")
+REQUIRED_PACKAGES <- c("cli", "dplyr", "ggplot2", "haven", "mschart", "officer", "purrr", "rlang", "readxl", "stringr")
 
 # Pad-constanten
 CONFIG_PATH <- "config/configuratie.xlsx"
