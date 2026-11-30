@@ -4,7 +4,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 ## Handleiding
 
 ### Uitgangspunten
-- Dit script gaat ervan uit dat je de landelijke indicator en OKO SPPS-syntaxen over je databestand hebt gerund.
+- Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
 - Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
 
 ### Stappenplan voor OKO figurenboek
@@ -19,7 +19,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 > 8.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn aanpasbaar via het tabblad `weergave`.
 > 9.  Open in de uitgepakte map het R Project file genaamd `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
 > 10.  Voer de code in main.R uit.
-> 11.  De figurenboeken worden opgeslagen in de map `output`
+> 11.  De figurenboeken worden opgeslagen in de map `output`.
 
 ### Tabbladen configuratie
 
