@@ -3,11 +3,11 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 
 ## Handleiding
 
-# Uitgangspunten
+### Uitgangspunten
 - Dit script gaat ervan uit dat je de landelijke indicator en OKO SPPS-syntaxen over je databestand hebt gerund.
 - Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
 
-# Stappenplan voor OKO figurenboek
+### Stappenplan voor OKO figurenboek
 
 > 1.  Klik rechtsboven op de pagina op de groene knop met de tekst `<> Code`. Kies dan onderaan in het drop down-menu de optie `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit je wilt werken.
 > 2.  In de map `config` staat de standaard configuratie genaamd `configuratie.xlsx`. Open dit bestand.
@@ -21,7 +21,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 > 10.  Voer de code in main.R uit.
 > 11.  De figurenboeken worden opgeslagen in de map `output`
 
-## Tabbladen configuratie
+### Tabbladen configuratie
 
 | Tabblad | Doel |
 |-------|------|
@@ -32,7 +32,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 | `slides` | Bepalen welke cijfers moeten worden berekend en waar ze op welke sheet geplaatst moeten worden |
 | `weergave` | Standaardopmaak van figuren aanpassen |
 
-## Kolommen configuratie
+### Kolommen configuratie
 
 | Tabblad | Kolom | Doel |
 |---|---|---|
@@ -73,7 +73,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 | `weergave` | `legenda_positie` | Positie van legenda (opties aanvullen, "n" = geen legenda) |
 
 
-## Weegtypes
+### Weegtypes
 
 De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt hoe gewogen wordt:
 
@@ -83,12 +83,12 @@ De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt hoe gewog
 | `indicator` | Gebruik `weegfactor_indicator` zoals opgegeven in de slides-sheet |
 | `ongewogen` | Geen weging |
 
-## Kolommen resultatentabel
+### Kolommen resultatentabel
 
 variabele, waarde, waarde_label, gebied_variabele, gebied_waarde, gebied_waarde_label,
 uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted
 
-## Conventies
+### Conventies
 
 | Laag | Taal | Voorbeeld |
 |------|------|-----------|
@@ -97,7 +97,7 @@ uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_wei
 | R-code (functienamen, variabelen) | Engels (snake_case) | `compute_counts()`, `weight_variable` |
 | R-code | Altijd namespace expliciet voor niet-basis-R functies | `dplyr::filter()`, `haven::read_sav()` |
 
-## Bestandsstructuur
+### Bestandsstructuur
 
 ```
 project/
