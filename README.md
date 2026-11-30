@@ -4,41 +4,22 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 ## Handleiding
 
 # Uitgangspunten
-- Dit script gaat ervan uit dat je de (landelijke) syntaxen over je databestand hebt gerund.
+- Dit script gaat ervan uit dat je de landelijke indicator en OKO SPPS-syntaxen over je databestand hebt gerund.
 - Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
 
-# Stappenplan voor voorbeeldrapportage
+# Stappenplan voor OKO figurenboek
 
 > 1.  Klik rechtsboven op de pagina op de groene knop met de tekst `<> Code`. Kies dan onderaan in het drop down-menu de optie `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit je wilt werken.
 > 2.  In de map `config` staat de standaard configuratie genaamd `configuratie.xlsx`. Open dit bestand.
-> 3.  Open in de uitgepakte map het R Project file genaamd `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
-> 4.  
-
-
-## Conventies
-
-| Laag | Taal | Voorbeeld |
-|------|------|-----------|
-| Configuratie (tabbladen, kolommen) | Nederlands | `rapportages`, `weegfactor_gebied`, `slides_tabblad` |
-| Variabelen in data / placeholders | Zoals in de bron | `GENDER`, `Onderzoeksjaar` |
-| R-code (functienamen, variabelen) | Engels (snake_case) | `compute_counts()`, `weight_variable` |
-| R-code | Altijd namespace expliciet voor niet-basis-R functies | `dplyr::filter()`, `haven::read_sav()` |
-
-
-## Bestandsstructuur
-
-```
-project/
-├── config/
-│   └── config.xlsx
-├── templates/
-│   └── *.pptx
-├── output/
-│   └── *.pptx
-├── data/
-│   └── *.sav
-└── R/
-```
+> 3.  Vul op het tabblad `rapportages` in welke rapportages (= figurenboeken) je wil aanmaken.
+> 4.  Vul op het tabblad `data` in welke databestand je gebruikt.
+> 5.  Vul op het tabblad `gebiedsniveaus` per rapportage in welke gebiedsniveaus moeten worden gebruikt.
+> 6.  Optionele aanpassing: Standaard gebruikt het script SPSS waarde labels in de output. Wil je deze in de output aanpassen dan vul je het  tabblad `labels` in. Voor het figurenboek is dit al ingevuld en hoeft dus niet aangepast te worden (tenzij je andere labels wilt gebruiken).
+> 7.  Haal uit het tabblad `slides` alle regels die indicatoren bevatten die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je maar een deel van OKO-vragen gesteld. Let bij het verwijderen op dat de nummering van de kolom `slide_id` nog klopt. Haal je alle figuren van een slide weg en daarmee de hele slide dan moet je de nummering in `slide_id` aanpassen.
+> 8.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn aanpasbaar via het tabblad `weergave`.
+> 9.  Open in de uitgepakte map het R Project file genaamd `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
+> 10.  Voer de code in main.R uit.
+> 11.  De figurenboeken worden opgeslagen in de map `output`
 
 ## Tabbladen configuratie
 
@@ -48,7 +29,7 @@ project/
 | `data` | Welke databestanden te laden (data moet in data/ staan) |
 | `gebiedsniveaus` | Geografische niveaus (gemeente, provincie, land) |
 | `labels` | Variabele labels voor figuren aanpassen (standaard worden SPSS value_labels gebruikt) |
-| `slides` | Bepalen welke cijfers berekent moeten worden en waar die op welke slide moeten worden geplaatst |
+| `slides` | Bepalen welke cijfers moeten worden berekend en waar ze op welke sheet geplaatst moeten worden |
 | `weergave` | Standaardopmaak van figuren aanpassen |
 
 ## Kolommen configuratie
@@ -106,3 +87,27 @@ De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt hoe gewog
 
 variabele, waarde, waarde_label, gebied_variabele, gebied_waarde, gebied_waarde_label,
 uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted
+
+## Conventies
+
+| Laag | Taal | Voorbeeld |
+|------|------|-----------|
+| Configuratie (tabbladen, kolommen) | Nederlands | `rapportages`, `weegfactor_gebied`, `slides_tabblad` |
+| Variabelen in data / placeholders | Zoals in de bron | `GENDER`, `Onderzoeksjaar` |
+| R-code (functienamen, variabelen) | Engels (snake_case) | `compute_counts()`, `weight_variable` |
+| R-code | Altijd namespace expliciet voor niet-basis-R functies | `dplyr::filter()`, `haven::read_sav()` |
+
+## Bestandsstructuur
+
+```
+project/
+├── config/
+│   └── config.xlsx
+├── templates/
+│   └── *.pptx
+├── output/
+│   └── *.pptx
+├── data/
+│   └── *.sav
+└── R/
+```
