@@ -1,3 +1,31 @@
+validate_data_variables <- function(file_name, required_variables, data_dir = DATA_DIR) {
+  
+  available_variables <- read_sav_columns(file.path(data_dir, file_name))
+  find_missing_elements(required_variables, available_variables)
+  
+}
+
+validate_data_files <- function(config, required_variables, data_dir = DATA_DIR) {
+  
+  data_file_plan <- get_data_file_plan(config, required_variables)
+  
+  purrr::pmap(data_file_plan, \(data_id, bestandsnaam_data, variables) {
+
+    missing <- validate_data_variables(bestandsnaam_data, variables, data_dir)
+    
+    if (!is.null(missing)) {
+      tibble::tibble(
+        data_id = data_id,
+        bestandsnaam_data = bestandsnaam_data,
+        probleem = "ontbrekende variabele",
+        ontbrekende_variabele = missing
+      )
+    }
+  }) |>
+    dplyr::bind_rows()
+  
+}
+
 load_data <- function(path, variables = NULL) {
   
   check_file_exists(path)
@@ -5,48 +33,16 @@ load_data <- function(path, variables = NULL) {
   
 }
 
-validate_data_variables <- function(file_name, required_variables, data_dir = DATA_DIR) {
-  
-  available_variables <- read_sav_columns(file.path(data_dir, file_name))
-  validation_errors <- find_missing_elements(required_variables, available_variables)
-  
-  if (!is.null(validation_errors) && nrow(validation_errors) > 0) {
-    rlang::abort(paste(validation_errors$missing_variable, collapse = ", "))
-  }
-  
-}
-
 load_all_data <- function(config, required_variables, data_dir = DATA_DIR) {
   
-  plan <- config$data |>
-    dplyr::inner_join(required_variables, by = "data_id") |>
-    dplyr::select(data_id, bestandsnaam_data, variables)
+  data_file_plan <- get_data_file_plan(config, required_variables)
   
   purrr::set_names(
-    purrr::pmap(plan, \(data_id, bestandsnaam_data, variables) {
+    purrr::pmap(data_file_plan, \(data_id, bestandsnaam_data, variables) {
       load_data(file.path(data_dir, bestandsnaam_data), variables = variables)
     }),
-    plan$data_id
+    data_file_plan$data_id
   )
   
 }
 
-validate_all_data_files <- function(config, required_variables, data_dir = DATA_DIR) {
-  
-  plan <- config$data |>
-    dplyr::inner_join(required_variables, by = "data_id") |>
-    dplyr::select(data_id, bestandsnaam_data, variables)
-  
-  purrr::pmap(plan, \(data_id, bestandsnaam_data, variables) {
-    missing <- validate_data_variables(bestandsnaam_data, variables, data_dir)
-    if (length(missing) > 0) {
-      data.frame(
-        data_id = data_id,
-        file_name = bestandsnaam_data,
-        missing_variable = missing
-      )
-    }
-  }) |>
-    dplyr::bind_rows()
-  
-}

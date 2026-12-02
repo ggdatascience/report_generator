@@ -1,12 +1,14 @@
-create_computation_plan <- function(config) {
+create_computation_plan <- function(data_config, gebiedsniveau_config, slide_configs) {
   
-  data <- config$data |> 
+  data <- data_config |> 
     dplyr::select(data_id, tijd_variabele)
   
-  geolevels <- config$gebiedsniveaus |>
+  geolevels <- gebiedsniveau_config |>
     dplyr::distinct(data_id, gebiedsniveau_id, gebied_variabele, weegfactor_gebied, .keep_all = FALSE)
+
+  combined_slide_configs <- dplyr::bind_rows(slide_configs)
   
-  config$slides |>
+  combined_slide_configs |>
     dplyr::left_join(data, by = "data_id") |>
     dplyr::left_join(geolevels, by = c("data_id", "gebiedsniveau_id")) |>
     dplyr::filter(!is.na(variabele), variabele != "") |>

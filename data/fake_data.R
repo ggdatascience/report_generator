@@ -85,3 +85,38 @@ data2 <- data.frame(
 
 # Data opslaan als SPSS databestand
 write_sav(data2, 'data/data2.sav')
+
+# Random data genereren
+oko <- data.frame(
+  Onderzoeksjaar = labelled(rep(2026, 20000), label = 'Onderzoeksjaar'),
+  Gemeentecode2026 = labelled(x = sample(c(1,2,3), size = 20000, replace = T, prob = c(0.50,0.30,0.20)), 
+                      labels = c('Zandwijk' = 1,  'Bosmeer' = 2, 'Heideveen' = 3),
+                      label = 'Gemeente'),
+  GGDregio = labelled(x = rep(9, 20000), 
+                  labels = c('GGD regio Utrecht' = 9),
+                  label = 'GGD regio'),
+  weegfactor_gemeente = labelled(runif(20000, min = 0.2, max = 5) %>% { . / sum(.) * 20000 },
+                        label = 'Weegfactor gemeente'),
+  weegfactor_regio = labelled(runif(20000, min = 0.2, max = 5) %>% { . / sum(.) * 20000 },
+                            label = 'Weegfactor regio'),
+  GENDER = labelled(x = sample(c(1,2, NA), size = 20000, replace = T, prob = c(0.45,0.45,0.1)), 
+                    labels = c('Jongen' = 1, 'Meisje' = 2),
+                    label = 'Gender in twee categorieën'),
+  KLAS = labelled(x = sample(c(1,2, NA), size = 20000, replace = T, prob = c(0.45,0.45,0.1)), 
+                  labels = c('Klas 2' = 1, 'Klas 4' = 2),
+                  label = 'Leerjaar in 2 cat'),
+  LBAGK3S20 = labelled(x = sample(c(1,0, NA), size = 20000, replace = T, prob = c(0.55,0.35,0.1)), 
+                            labels = c('Ja' = 1, 'Nee' = 0),
+                            label = 'Heeft in de laatste 4 weken alcohol gedronken'),
+  LBAGK3S27 = labelled(x = sample(c(1,0, NA), size = 20000, replace = T, prob = c(0.5,0.4,0.1)), 
+                       labels = c('Ja' = 1, 'Nee' = 0),
+                       label = 'Was in de laatste 4 weken dronken of aangeschoten'),
+  LBAGK3S21 = labelled(x = sample(c(0,1, NA), size = 20000, replace = T, prob = c(0.71,0.28,0.01)), 
+                      labels = c('Nee' = 0,  'Ja' = 1),
+                      label = 'Heeft in de laatste 4 weken binge gedronken'),
+  SOROK3A1 = labelled(x = sample(c(1,2, NA), size = 20000, replace = T, prob = c(0.74,0.25,0.01)), 
+                      labels = c('Ja' = 1, 'Nee' = 2),
+                      label = 'Ouders hebben duidelijke regels over wat wel en niet mag')
+)
+
+write_sav(oko, 'data/oko2026.sav')

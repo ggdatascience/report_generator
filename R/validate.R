@@ -28,3 +28,13 @@ find_missing_elements <- function(required, available) {
   
 }
 
+assert_valid <- function(errors, context) {
+
+  if (nrow(errors) > 0) {
+    cli::cli_alert("{context}: fouten gevonden")
+    cli::cat_line(knitr::kable(errors))
+    cli::cli_abort("Validatie van {context} mislukt")
+  }
+
+  invisible(NULL)
+}

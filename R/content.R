@@ -1,8 +1,11 @@
-generate_content <- function(report_config, slide_config, data = NULL) {
+generate_content <- function(slide_config, report_config, data = NULL) {
   
+  type <- slide_config$type
+
   switch(type,
-         barchart = build_ms_barchart(data, title = config$slides$omschrijving, tick_label = tick_label),
-         datum = get_current_date(),
-         tekst = config$slides$omschrijving)
-  
+    barchart = build_ms_barchart(data, title = slide_config$omschrijving),
+    datum    = get_current_date(),
+    tekst    = slide_config$omschrijving
+  )
+
 }

@@ -2,37 +2,46 @@
 # compute results, generate content, render reports, and write the log.
 run_report_pipeline <- function(config_path = CONFIG_PATH, data_dir = DATA_DIR, add_slides = FALSE) {
   
-  cli::cli_progress_step("Beschikbare packages controleren")
+  progress_step("Beschikbare packages controleren")
   check_required_packages()
   
-  cli::cli_progress_step("Configuratie valideren en laden")
+  progress_step("Configuratie laden")
   config <- load_config(config_path)
-  
-  slide_configs <- validate_slide_configs(config)
-  
+  slide_configs <- get_slide_configs(config)
+
+  progress_step("Configuratie valideren")
+  config_errors <- validate_config(config)
+  slide_config_errors <- validate_slide_configs(slide_configs)
+
+  combined_config_errors <- dplyr::bind_rows(
+    config_errors, slide_config_errors
+  )
+
+  assert_valid(combined_config_errors, "Configuratie")
+
   required_variables <- get_required_variables(config)
-  
-  cli::cli_progress_step("Databestanden valideren")  
-  validate_all_data_files(config, required_variables, data_dir)
-  
-  cli::cli_progress_step("Databestanden laden")  
+
+  progress_step("Databestanden valideren")
+  data_errors <- validate_data_files(config, required_variables, data_dir)
+
+  assert_valid(data_errors, "Databestanden")
+
+  progress_step("Databestanden laden")
   data_list <- load_all_data(config, required_variables, data_dir)
-  
-  cli::cli_progress_step("Stappenplan voor berekeningen maken")
+
+  progress_step("Stappenplan voor berekeningen maken")
   computation_plan <- create_computation_plan(config)
-  
-  cli::cli_progress_step("Aantallen berekenen")
+
+  progress_step("Aantallen berekenen")
   counts <- compute_all_counts(data_list, computation_plan)
-  
-  cli::cli_progress_step("Percentages berekenen")
+
+  progress_step("Percentages berekenen")
   results <- compute_all_percentages(counts)
-  
-  cli::cli_progress_step("Rapportages maken")
+
+  progress_step("Rapportages maken")
   create_reports()
   
-  # cli::cli_progress_step("Logboek schrijven")
+  # progress_step("Logboek schrijven")
   # write_report_log()
-  
-}
 
-config
+}

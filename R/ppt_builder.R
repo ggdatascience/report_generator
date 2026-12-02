@@ -13,15 +13,12 @@ add_slide_content <- function(template, content, slide_id, placeholder_id) {
 
 create_report <- function(report_data, report_config, slide_config) {
   
-  
-  
   template <- load_ppt_template("templates/template figurenboek oko.pptx")
-  slide_config <- report_config$slide_config
-  slide_names <- get_slide_names(clide_config)
+  
+  slide_names <- get_slide_names(slide_config)
   
   purrr::walk(slide_names, add_slide, template = template)
-  
-  
+    
   print(template, target = "my_presentation.pptx")
   
 }
@@ -39,8 +36,6 @@ create_reports <- function(data_list, config) {
   )
   
 }
-
-create_reports(data_list, config)
 
 
 

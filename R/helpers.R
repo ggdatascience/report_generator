@@ -1,3 +1,9 @@
+progress_step <- function(message) {
+  
+  cli::cli_progress_step(message)
+
+}
+
 get_required_variables <- function(config) {
   
   slide_configs <- get_slide_configs(config)
@@ -38,9 +44,13 @@ get_required_variables <- function(config) {
     )
 }
 
-config <- load_config(CONFIG_PATH)
-get_required_variables(config)$variables
+get_data_file_plan <- function(config, required_variables) {
+ 
+  config$data |>
+    dplyr::inner_join(required_variables, by = "data_id") |>
+    dplyr::select(data_id, bestandsnaam_data, variables)
 
+}
 
 get_report_data <- function(results, config_gebiedsniveaus, report_id) {
   
