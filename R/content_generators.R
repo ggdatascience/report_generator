@@ -1,0 +1,39 @@
+get_current_date <- function(format = 2, ...) {
+  
+  if (format == 1)
+    
+    Sys.Date() |>
+    format(format = "%d-%m-%Y")
+  
+  else if (format == 2)
+    
+    Sys.Date() |>
+    format("%e %B %Y") |>
+    trimws()
+  
+}
+
+build_ms_barchart <- function(data, title, tick_label = "none") {
+  
+  has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
+  
+  groups <- if (has_uitsplitsing) unique(data$uitsplitsing_waarde_label) else unique(data$gebied_waarde_label)
+  
+  mschart::ms_barchart(
+    data,
+    x = "waarde_label",
+    y = "pct",
+    group = if (has_uitsplitsing) "uitsplitsing_waarde_label" else "gebied_waarde_label"
+  ) |>
+    mschart::chart_data_fill(
+      values = setNames(COLOR_PALETTE[seq_along(groups)], groups)
+    ) |>
+    apply_chart_style(
+      graphtitle        = title,
+      ticklabelposition = tick_label,
+      ylimit            = 1,
+      datalabels        = TRUE,
+      labelposition     = "outEnd",
+      chartdirection    = "vertical"
+    )
+}

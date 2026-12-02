@@ -16,9 +16,9 @@
 #'
 #' @export
 check_required_packages <- function(required_packages = REQUIRED_PACKAGES) {
-
+  
   missing_packages <- setdiff(required_packages, row.names(installed.packages()))
-
+  
   if (length(missing_packages) > 0) {
     # Create a clear, educational error message
     package_list <- paste(missing_packages, collapse = ", ")
@@ -30,21 +30,21 @@ check_required_packages <- function(required_packages = REQUIRED_PACKAGES) {
       "install.packages(c(\"", paste(missing_packages, collapse = "\", \""), "\"))",
       sep = "\n"
     )
-
+    
     rlang::abort(install_instructions)
   }
-
+  
   invisible(TRUE)
 }
 
 check_file_exists <- function(path) {
-
+  
   if (!file.exists(path)) {
-
+    
     rlang::abort(message = paste("Controleer de opgegeven padnaam:", path, "is niet gevonden."))
     
   }
   
   invisible(TRUE)
-
+  
 }

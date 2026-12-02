@@ -1,34 +1,34 @@
 create_computation_plan <- function(config) {
-
+  
   data <- config$data |> 
     dplyr::select(data_id, tijd_variabele)
-
+  
   geolevels <- config$gebiedsniveaus |>
-      dplyr::distinct(data_id, gebiedsniveau_id, gebied_variabele, weegfactor_gebied, .keep_all = FALSE)
-
+    dplyr::distinct(data_id, gebiedsniveau_id, gebied_variabele, weegfactor_gebied, .keep_all = FALSE)
+  
   config$slides |>
-      dplyr::left_join(data, by = "data_id") |>
-      dplyr::left_join(geolevels, by = c("data_id", "gebiedsniveau_id")) |>
-      dplyr::filter(!is.na(variabele), variabele != "") |>
-      dplyr::mutate(
-        weegfactor_variabele =  dplyr::case_when(
-          weging_type == "indicator" ~ weegfactor_indicator,
-          weging_type == "gebied" ~ weegfactor_gebied,
-          TRUE ~ NA_character_
-        )
-      ) |>
-      dplyr::select(data_id, variabele, uitsplitsing_variabele, gebied_variabele, tijd_variabele, tijd_waarde, weegfactor_variabele)  |>
-      dplyr::distinct()
+    dplyr::left_join(data, by = "data_id") |>
+    dplyr::left_join(geolevels, by = c("data_id", "gebiedsniveau_id")) |>
+    dplyr::filter(!is.na(variabele), variabele != "") |>
+    dplyr::mutate(
+      weegfactor_variabele =  dplyr::case_when(
+        weging_type == "indicator" ~ weegfactor_indicator,
+        weging_type == "gebied" ~ weegfactor_gebied,
+        TRUE ~ NA_character_
+      )
+    ) |>
+    dplyr::select(data_id, variabele, uitsplitsing_variabele, gebied_variabele, tijd_variabele, tijd_waarde, weegfactor_variabele)  |>
+    dplyr::distinct()
   
 }
 
 compute_counts <- function(data, group_vars, weight_variable = NULL) {
-
+  
   has_weight <- !is.null(weight_variable) && !is.na(weight_variable)
-
+  
   vars <- c(group_vars, if (has_weight) weight_variable) |>
     unique()
-
+  
   data |>
     dplyr::select(dplyr::all_of(vars)) |>
     dplyr::filter(!dplyr::if_any(dplyr::all_of(group_vars), is.na)) |>
@@ -41,52 +41,52 @@ compute_counts <- function(data, group_vars, weight_variable = NULL) {
 }
 
 compute_all_counts <- function(data_list, computation_plan) {
-
+  
   purrr::pmap(
     computation_plan,
     \(slide_id, placeholder_id, data_id, variabele, waarde,
       uitsplitsing_variabele, gebied_variabele, tijd_variabele,
       tijd_waarde, weegfactor_variabele) {
-
+      
       data <- data_list[[data_id]]
-
+      
       if (!is.na(tijd_waarde)) {
         data <- dplyr::filter(data, .data[[tijd_variabele]] == tijd_waarde)
       }
-
+      
       group_vars <- c(variabele, uitsplitsing_variabele, gebied_variabele) |>
         purrr::keep(~ !is.na(.x) && .x != "")
-
+      
       variabele_label <- labelled::var_label(data[[variabele]])
-
+      
       compute_counts(data, group_vars, weegfactor_variabele) |>
         format_counts(variabele, variabele_label, uitsplitsing_variabele, gebied_variabele)
-
+      
     }
   ) |>
     dplyr::bind_rows()
-
+  
 }
 
 
 
 format_counts <- function(counts, variabele, variabele_label, uitsplitsing_variabele, gebied_variabele) {
-
+  
   has_uitsplitsing <- !is.na(uitsplitsing_variabele)
-
+  
   rename_map <- c(
     waarde = variabele,
     gebied_waarde = gebied_variabele,
     uitsplitsing_waarde = if (has_uitsplitsing) uitsplitsing_variabele else NULL
   )
-
+  
   counts |>
     dplyr::mutate(
       variabele = variabele,
       variabele_label = variabele_label,
       gebied_variabele = gebied_variabele,
       uitsplitsing_variabele = uitsplitsing_variabele,
-      ) |>
+    ) |>
     dplyr::rename(!!!rename_map) |>
     dplyr::mutate(
       waarde_label = labelled::to_character(waarde),
@@ -99,12 +99,12 @@ format_counts <- function(counts, variabele, variabele_label, uitsplitsing_varia
     dplyr::select(
       variabele, variabele_label, waarde, waarde_label, gebied_variabele, gebied_waarde, gebied_waarde_label,
       uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted)
-
+  
 }
 
 
 compute_all_percentages <- function(counts) {
-
+  
   counts |>
     dplyr::group_by(variabele, gebied_variabele, gebied_waarde, uitsplitsing_variabele, uitsplitsing_waarde) |>
     dplyr::mutate(
