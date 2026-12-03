@@ -1,6 +1,10 @@
 # Run the full report pipeline: validate packages and config, then load data,
 # compute results, generate content, render reports, and write the log.
-run_report_pipeline <- function(config_path = CONFIG_PATH, data_dir = DATA_DIR, add_slides = FALSE) {
+run_report_pipeline <- function(
+  config_path = CONFIG_PATH, 
+  data_dir = DATA_DIR, 
+  output_dir = OUTPUT_DIR, 
+  save_results = TRUE) {
   
   progress_step("Beschikbare packages controleren")
   check_required_packages()
@@ -30,7 +34,7 @@ run_report_pipeline <- function(config_path = CONFIG_PATH, data_dir = DATA_DIR, 
   data_list <- load_all_data(config, required_variables, data_dir)
 
   progress_step("Stappenplan voor berekeningen maken")
-  computation_plan <- create_computation_plan(config)
+  computation_plan <- create_computation_plan(config$data, config$gebiedsniveaus, slide_configs)
 
   progress_step("Aantallen berekenen")
   counts <- compute_all_counts(data_list, computation_plan)
@@ -38,9 +42,16 @@ run_report_pipeline <- function(config_path = CONFIG_PATH, data_dir = DATA_DIR, 
   progress_step("Percentages berekenen")
   results <- compute_all_percentages(counts)
 
-  progress_step("Rapportages maken")
-  create_reports()
-  
+  progress_step("Rapportages maken en opslaan")
+  create_reports(config, results, output_dir)
+
+  if (save_results) {
+
+    progress_step("Resultatentabel opslaan")
+    writexl::write_xlsx(results, path = file.path(output_dir, "Resultatentabel.xlsx"))
+    
+  }
+
   # progress_step("Logboek schrijven")
   # write_report_log()
 

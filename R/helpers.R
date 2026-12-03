@@ -84,14 +84,14 @@ get_slide_config <- function(config, report_config) {
   
 }
 
-get_slide_data <- function(report_results, config_slides, sl_id, ph_id) {
+get_content_data <- function(report_data, config_slides, sl_id, ph_id) {
   
   slide_rows <- config_slides |>
     dplyr::filter(slide_id == sl_id, placeholder_id == ph_id) |>
     dplyr::select(variabele, waarde, uitsplitsing_variabele, gebied_variabele = gebiedsniveau_id) |>
     dplyr::distinct()
   
-  report_results |>
+  report_data |>
     dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebied_variabele"))
 }
 
@@ -109,3 +109,13 @@ get_weergave <- function(weergave_df, slide_id, placeholder_id) {
   
 }
 
+
+create_dir <- function(target) {
+  
+  if(!dir.exists(target)) {
+
+    dir.create(target, recursive = TRUE)
+
+  } 
+
+}
