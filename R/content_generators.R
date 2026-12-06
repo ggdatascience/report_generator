@@ -16,7 +16,7 @@ get_current_date <- function(format = 2, ...) {
 build_ms_barchart <- function(
   data, 
   title, 
-  tick_label = "none",
+  tick_label = "nextTo",
   y_limit = 1,
   data_labels = TRUE,
   label_position = "outEnd",
