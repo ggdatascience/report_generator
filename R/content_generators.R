@@ -13,7 +13,15 @@ get_current_date <- function(format = 2, ...) {
   
 }
 
-build_ms_barchart <- function(data, title, tick_label = "none") {
+build_ms_barchart <- function(
+  data, 
+  title, 
+  tick_label = "none",
+  y_limit = 1,
+  data_labels = TRUE,
+  label_position = "outEnd",
+  chart_direction = "vertical",
+  legend_position = "b") {
   
   has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
   
@@ -29,11 +37,12 @@ build_ms_barchart <- function(data, title, tick_label = "none") {
       values = setNames(COLOR_PALETTE[seq_along(groups)], groups)
     ) |>
     apply_chart_style(
-      graphtitle        = title,
-      ticklabelposition = tick_label,
-      ylimit            = 1,
-      datalabels        = TRUE,
-      labelposition     = "outEnd",
-      chartdirection    = "vertical"
+      graph_title        = title,
+      tick_label_position = tick_label,
+      y_limit            = y_limit,
+      data_labels        = data_labels,
+      label_position     = label_position,
+      chart_direction    = chart_direction,
+      legend_position    = legend_position
     )
 }
