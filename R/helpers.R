@@ -64,10 +64,10 @@ get_report_data <- function(results, config_gebiedsniveaus, report_id) {
   
 }
 
-get_report_config <- function(config, id) {
+get_report_config <- function(config, report_id) {
   
   config$rapportages |>
-    dplyr::filter(rapportage_id == id)
+    dplyr::filter(rapportage_id == report_id)
   
 }
 
@@ -78,37 +78,40 @@ get_slide_configs <- function(config) {
 }
 
 
-get_slide_config <- function(config, report_config) {
-  
-  config[[report_config$tabblad_id]]
-  
+get_slide_config_by_tab <- function(config, tabblad_id) {
+
+  config[[tabblad_id]]
+
 }
 
-get_content_data <- function(report_data, config_slides, sl_id, ph_id) {
-  
-  slide_rows <- config_slides |>
-    dplyr::filter(slide_id == sl_id, placeholder_id == ph_id) |>
-    dplyr::select(variabele, waarde, uitsplitsing_variabele, gebied_variabele = gebiedsniveau_id) |>
+# One row per (slide_id, placeholder_id, variabele, waarde, uitsplitsing_variabele),
+# joined to the computed results for that report.
+get_placeholder_data <- function(report_data, slide_config, slide_id, placeholder_id) {
+
+  slide_rows <- slide_config |>
+    dplyr::filter(slide_id == .env$slide_id, placeholder_id == .env$placeholder_id) |>
+    dplyr::select(variabele, waarde, uitsplitsing_variabele, gebiedsniveau_id) |>
     dplyr::distinct()
-  
+
   report_data |>
-    dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebied_variabele"))
+    dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebiedsniveau_id"))
 }
 
-get_slide_names <- function(config_slides) {
-  
-  config_slides$slide_indeling[unique(config_slides$slide_id)]
-  
+# Placeholder rows joined to weergave settings, with defaults for missing rows.
+build_slide_plan <- function(slide_config, weergave_tabblad) {
+
+  weergave <- weergave_tabblad |>
+    dplyr::mutate(
+      slide_id = as.numeric(slide_id),
+      limiet_y_as = as.numeric(limiet_y_as)
+    )
+
+  slide_config |>
+    dplyr::distinct(slide_id, slide_indeling, placeholder_id, type, omschrijving) |>
+    dplyr::mutate(slide_id = as.numeric(slide_id)) |>
+    dplyr::left_join(weergave, by = c("slide_id", "placeholder_id")) |>
+    tidyr::replace_na(WEERGAVE_DEFAULTS)
 }
-
-
-get_weergave <- function(weergave_df, slide_id, placeholder_id) {
-  
-  weergave_df |>
-    dplyr::filter(slide_id == slide_id, placeholder_id == placeholder_id)
-  
-}
-
 
 create_dir <- function(target) {
   

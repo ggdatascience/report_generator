@@ -1,15 +1,13 @@
 generate_content <- function(element, data) {
-  
+
   type <- element$type
 
+  # Switch matches config `type` values exactly ("inhoudsopgave", not "tekst").
   switch(type,
-    barchart = build_ms_barchart(data, title = element$omschrijving,
-                                  limiet_y_as = element$limiet_y_as,
-                                  grafiek_richting = element$grafiek_richting,
-                                  legenda_positie = element$legenda_positie),
-    datum    = get_current_date(),
-    tekst    = element$omschrijving
+    staafgrafiek  = build_ms_barchart(data, title = element$omschrijving),
+    datum         = get_current_date(),
+    inhoudsopgave = element$omschrijving,
+    cli::cli_abort("Onbekend type {type} voor placeholder {element$placeholder_id}")
   )
 
 }
-

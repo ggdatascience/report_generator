@@ -43,7 +43,7 @@ run_report_pipeline <- function(
   results <- compute_all_percentages(counts)
 
   progress_step("Rapportages maken en opslaan")
-  create_reports(config, results, output_dir)
+  build_all_reports(config, results, output_dir)
 
   if (save_results) {
 

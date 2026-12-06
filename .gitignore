@@ -52,5 +52,4 @@ po/*~
 rsconnect/
 
 # Project .md files
-AGENTS.md
 software_design_document.md

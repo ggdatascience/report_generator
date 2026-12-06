@@ -61,12 +61,11 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 ## Phase 4: Build Template Rendering (officer + mschart)
 
 - [x] Chart engine switched from ggplot2 to mschart (native .pptx charts, not images)
-- [x] content.R: generate_content dispatches on type (barchart, datum, tekst)
+- [x] content.R: generate_content dispatches on type (staafgrafiek, datum, inhoudsopgave)
 - [x] content_generators.R: build_ms_barchart, get_current_date
 - [x] layout.R: build_chart_theme, apply_chart_style (font, legend, axes, data labels)
-- [x] ppt_builder.R: add_slide, add_slide_content, create_report skeleton
-- [ ] Wire create_report: load template from config (bestandsnaam_template), not hardcoded
-- [ ] Use bestandsnaam_rapportage for output filename (currently hardcoded 'my_presentation.pptx')
+- [x] ppt_builder.R: build_report, save_report, build_all_reports (replaces create_report/create_reports)
+- [x] Wire report building: template from config (bestandsnaam_template), output from bestandsnaam_rapportage
 - [ ] Respect weergave settings: limiet_y_as, grafiek_richting, legenda_positie
 - [ ] Handle NA/missing: show n.v.t. or blank
 - [ ] Test with minimal 2-slide template
@@ -82,14 +81,16 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
   - [x] create_computation_plan(config$data, config$gebiedsniveaus, slide_configs)
   - [x] compute_all_counts(data_list, computation_plan)
   - [x] compute_all_percentages(counts)
-  - [x] create_report() called (skeleton: adds slides, prints to file)
-  - [ ] For each rapportage:
+  - [x] build_all_reports() called
+  - [x] For each rapportage:
     - a. Load template from config (bestandsnaam_template)
-    - b. For each slide row: get_slide_data -> generate_content -> add_slide_content
-    - c. Save to output/ with bestandsnaam_rapportage
+    - b. For each slide row: prepare_report -> build_report (get_placeholder_data -> generate_content -> ph_with)
+    - c. Save to output/ with bestandsnaam_rapportage (save_report via print(target=))
   - [ ] write_report_log()
 - [x] Progress reporting (cli::cli_progress_step per phase)
-- [ ] Error isolation: one bad report doesn't kill the batch
+- [x] Error isolation: one bad report doesn't kill the batch
+      (`build_all_reports` in ppt_builder.R wraps each report in tryCatch and warns
+      via cli::cli_alert_warning instead of aborting)
 
 ## Phase 6: Testing
 
@@ -115,9 +116,15 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 ## Known Issues
 
 - [ ] `ggplot2` in REQUIRED_PACKAGES but unused (charts are mschart)
-- [ ] `create_reports` in ppt_builder.R calls `create_report(report_id = .x, config)` but `create_report` signature is `(report_data, report_config, slide_config)` — args don't match
-- [ ] `create_report` hardcodes template path and output filename (`my_presentation.pptx`)
-- [ ] `main.R` runs pipeline twice (test configs) then re-runs steps manually — should be cleaned up
-- [ ] `get_slide_config` in helpers.R takes `config` + `report_config` but `create_report` passes `slide_config` directly — redundant indirection
+- [x] ~~`create_reports` in constants.R disagreed with the ppt_builder.R version and called a
+      `create_report` signature that no longer existed~~
+      Fixed; the dead copy in `constants.R` has been removed.
+- [x] ~~`create_report` hardcoded template path and output filename (`my_presentation.pptx`)~~
+      Fixed; report building reads `bestandsnaam_template` and `bestandsnaam_rapportage` from the config.
+- [x] ~~`main.R` runs pipeline twice (test configs)~~ Moved to `test/error_cases.R`; `main.R` runs the pipeline once.
+- [x] ~~`get_slide_config` in helpers.R takes `config` + `report_config` but `create_report`
+      passes `slide_config` directly — redundant indirection~~
+      Replaced by `get_slide_config_by_tab(config, tabblad_id)`; `get_weergave`,
+      `get_slide_names`, and `get_content_data` removed.
 - [ ] No unit tests; test/ only has error-case xlsx configs
 - [ ] `build_ms_barchart` hardcodes `pct` column and `0%` format — won't work for non-percentage charts

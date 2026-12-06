@@ -36,18 +36,3 @@ WEERGAVE_DEFAULTS <- list(
   legenda_positie = "b"
 )
 
-create_reports <- function(config, data_list, output_dir) {
-  weergave <- config$weergave
-
-  purrr::walk(config$rapportages, function(rpt) {
-    slide_config <- config$slides[[rpt$tabblad_id]]
-
-    tryCatch(
-      create_report(rpt, slide_config, data_list, weergave, output_dir),
-      error = function(e) {
-        cli::cli_alert_warning("Rapportage {rpt$rapportage_id} failed: {conditionMessage(e)}")
-      }
-    )
-  })
-}
-
