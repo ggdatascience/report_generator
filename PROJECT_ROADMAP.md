@@ -54,7 +54,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] Handle uitsplitsing_variabele: group_var in compute_counts -> one row per level
 - [x] Handle tijd_waarde: filter on tijd_variabele (in compute_all_counts)
 - [x] Handle gebiedsniveau: group_var (not filter) -> counts per geographic level
-- [ ] Override labels with config (after labelled doubles)
+- [x] Override labels with config (after labelled doubles): `apply_config_labels()` in labels.R,
+      called from `format_counts()` via `compute_all_counts(..., labels_config)`
 - [x] Rename dynamic columns to standardized names via format_counts
 - [ ] Unit test each compute function with data/fake_data.R
 

@@ -1,4 +1,4 @@
-# Build one report deck: add slides per distinct slide_id, fill each placeholder.
+# Bouwt één rapport-deck: voegt slides toe per distinct slide_id en vult elke placeholder.
 build_report <- function(report) {
 
   pptx <- officer::read_pptx(
@@ -42,7 +42,7 @@ save_report <- function(report, output_dir) {
   )
 }
 
-# Loop over all rapportages; one failure warns instead of aborting the batch.
+# Door alle rapportages; een fout geeft een waarschuwing in plaats van de batch te stoppen.
 build_all_reports <- function(config, results, output_dir) {
 
   create_dir(output_dir)

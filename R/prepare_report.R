@@ -1,4 +1,4 @@
-# Everything build_report needs for one rapportage. No officer, no files.
+# Alles wat build_report nodig heeft voor één rapportage. Geen officer, geen bestanden.
 prepare_report <- function(config, results, report_id) {
 
   report_row   <- get_report_config(config, report_id)

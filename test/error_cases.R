@@ -1,5 +1,5 @@
-# Run the pipeline against error-case configs to verify that validation
-# surfaces the problems. Setup mirrors main.R; run from the project root.
+# Voert de pipeline uit met error-case configuraties om te controleren of validatie
+# de problemen meldt. Setup volgt main.R; uitvoeren vanaf de projectroot.
 
 rm(list = ls())
 

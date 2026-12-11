@@ -42,8 +42,8 @@ compute_counts <- function(data, group_vars, weight_variable = NULL) {
   
 }
 
-compute_all_counts <- function(data_list, computation_plan) {
-  
+compute_all_counts <- function(data_list, computation_plan, labels_config = NULL) {
+
   purrr::pmap(
     computation_plan,
     \(slide_id, placeholder_id, data_id, variabele, waarde,
@@ -62,7 +62,7 @@ compute_all_counts <- function(data_list, computation_plan) {
       variabele_label <- labelled::var_label(data[[variabele]])
       
       compute_counts(data, group_vars, weegfactor_variabele) |>
-        format_counts(variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id)
+        format_counts(variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config)
       
     }
   ) |>
@@ -72,7 +72,7 @@ compute_all_counts <- function(data_list, computation_plan) {
 
 
 
-format_counts <- function(counts, variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id) {
+format_counts <- function(counts, variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config = NULL) {
   
   has_uitsplitsing <- !is.na(uitsplitsing_variabele)
   
@@ -99,6 +99,7 @@ format_counts <- function(counts, variabele, variabele_label, uitsplitsing_varia
       gebied_waarde = as.integer(gebied_waarde),
       uitsplitsing_waarde = if (has_uitsplitsing) uitsplitsing_waarde else NA_integer_) |>
     haven::zap_labels() |>
+    apply_config_labels(labels_config) |>
     dplyr::select(
       variabele, variabele_label, waarde, waarde_label, gebied_variabele, gebiedsniveau_id, gebied_waarde, gebied_waarde_label,
       uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted)

@@ -85,7 +85,7 @@ get_slide_config_by_tab <- function(config, tabblad_id) {
 }
 
 # One row per (slide_id, placeholder_id, variabele, waarde, uitsplitsing_variabele),
-# joined to the computed results for that report.
+# gekoppeld aan de berekende resultaten voor die rapportage.
 get_placeholder_data <- function(report_data, slide_config, slide_id, placeholder_id) {
 
   slide_rows <- slide_config |>
@@ -97,7 +97,26 @@ get_placeholder_data <- function(report_data, slide_config, slide_id, placeholde
     dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebiedsniveau_id"))
 }
 
-# Placeholder rows joined to weergave settings, with defaults for missing rows.
+# Toont alle data die voor een placeholder in de gegenereerde content wordt gebruikt.
+# Meeneem barend: weergave-instellingen (type, limiet_y_as, ...) voor dezelfde placeholder.
+get_content_data <- function(config, results, report_id, slide_id, placeholder_id) {
+
+  report_row <- get_report_config(config, report_id)
+  slide_config <- get_slide_config_by_tab(config, report_row$tabblad_id)
+  report_data <- get_report_data(results, config$gebiedsniveaus, report_id)
+
+  data <- get_placeholder_data(report_data, slide_config, slide_id, placeholder_id)
+
+  list(data = data, weergave = get_placeholder_weergave(config, report_row, slide_id, placeholder_id))
+}
+
+get_placeholder_weergave <- function(config, report_row, slide_id, placeholder_id) {
+
+  config$weergave |>
+    dplyr::filter(tabblad_id == report_row$tabblad_id, slide_id == slide_id, placeholder_id == placeholder_id)
+}
+
+# Placeholder-rijen gekoppeld aan weergave-instellingen, met standaardwaarden voor ontbrekende rijen.
 build_slide_plan <- function(slide_config, weergave_tabblad) {
 
   weergave <- weergave_tabblad |>

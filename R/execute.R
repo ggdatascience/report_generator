@@ -1,5 +1,5 @@
-# Run the full report pipeline: validate packages and config, then load data,
-# compute results, generate content, render reports, and write the log.
+# Voert de volledige rapportage-pipeline uit: valideer packages en configuratie,
+# laad data, bereken resultaten, genereer content, render rapportages en schrijf het logboek.
 run_report_pipeline <- function(
   config_path = CONFIG_PATH, 
   data_dir = DATA_DIR, 
@@ -37,7 +37,7 @@ run_report_pipeline <- function(
   computation_plan <- create_computation_plan(config$data, config$gebiedsniveaus, slide_configs)
 
   progress_step("Aantallen berekenen")
-  counts <- compute_all_counts(data_list, computation_plan)
+  counts <- compute_all_counts(data_list, computation_plan, config$labels)
 
   progress_step("Percentages berekenen")
   results <- compute_all_percentages(counts)
