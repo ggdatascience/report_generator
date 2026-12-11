@@ -2,7 +2,7 @@ generate_content <- function(element, data) {
 
   type <- element$type
 
-  # Switch matches config `type` values exactly ("inhoudsopgave", not "tekst").
+  # Switch matches config `type` values exactly.
   switch(type,
     staafgrafiek  = build_ms_barchart(
       data,

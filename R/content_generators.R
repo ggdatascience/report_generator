@@ -21,7 +21,7 @@ build_ms_barchart <- function(
   data_labels = TRUE,
   label_position = "outEnd",
   chart_direction = "vertical",
-  legend_position = "b") {
+  legend_position = "t") {
   
   has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
   

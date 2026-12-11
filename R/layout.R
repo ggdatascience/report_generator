@@ -1,4 +1,4 @@
-build_chart_theme <- function(font = GLOBAL_FONT, legend_position = "b") {
+build_chart_theme <- function(font = GLOBAL_FONT, legend_position = "t") {
   mschart::mschart_theme(
     main_title      = officer::fp_text(font.size = 9, bold = TRUE, font.family = font, color = "black"),
     axis_title_x    = officer::fp_text(font.size = 9, font.family = font),
@@ -22,18 +22,19 @@ apply_chart_style <- function(graph,
                               label_position = "outEnd",
                               label_color = "black",
                               font = GLOBAL_FONT,
-                              legend_position = "b") {
+                              legend_position = "t") {
   # Config gebruikt Nederlandse waarden ("verticaal"/"horizontaal");
   # OOXML kent alleen "vertical"/"horizontal".
   dir <- if (chart_direction == "horizontaal") "horizontal" else "vertical"
 
   graph |>
-    mschart::set_theme(build_chart_theme(font = font, legend_position = legend_position)) |>
     mschart::chart_data_stroke("transparent") |>
     mschart::chart_labels(title = graph_title, xlab = NULL, ylab = NULL) |>
     mschart::chart_ax_x(major_tick_mark = "none", tick_label_pos = tick_label_position) |>
     mschart::chart_ax_y(limit_min = 0, limit_max = y_limit, num_fmt = "0%", major_tick_mark = "none") |>
     mschart::chart_data_labels(show_val = data_labels, num_fmt = "0%", position = label_position) |>
     mschart::chart_labels_text(officer::fp_text(font.size = 8, font.family = font, color = label_color)) |>
-    mschart::chart_settings(dir = dir)
+    mschart::set_theme(build_chart_theme(font = font, legend_position = legend_position)) |>
+    mschart::chart_settings(dir = dir, table = TRUE)
 }
+??mschart::mschart_theme
