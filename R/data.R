@@ -45,4 +45,3 @@ load_all_data <- function(config, required_variables, data_dir = DATA_DIR) {
   )
   
 }
-
