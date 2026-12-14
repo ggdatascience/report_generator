@@ -37,4 +37,3 @@ apply_chart_style <- function(graph,
     mschart::set_theme(build_chart_theme(font = font, legend_position = legend_position)) |>
     mschart::chart_settings(dir = dir, table = TRUE)
 }
-??mschart::mschart_theme

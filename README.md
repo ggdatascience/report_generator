@@ -63,6 +63,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 | `slides` | `data_id` | Sleutel die refereert aan de data die moet worden gebruikt voor deze regel |
 | `slides` | `gebiedsniveau_id` | Sleutel die refereert aan het gebiedsniveau waarvoor cijfers moeten worden berekend |
 | `slides` | `tijd_waarde` | De waarde van de tijd_variabele waarvoor cijfers moeten worden berekend (meestal een jaartal, bijv. "2026") |
+| `slides` | `slide_indeling` | Naam van de slide-indeling in het PowerPoint template |
 | `slides` | `weging_type` | Type weging dat moet worden toegepast, op basis van gebied, indicator of ongewogen (= geen weging) |
 | `slides` | `weegfactor_indicator` | Indien gewogen wordt op indicatorniveau de variabelenaam van de weegfactor |
 | `weergave` | `tabblad_id` | Sleutel die refereert het tabblad waarop de slideconfiguratie staat |
@@ -72,6 +73,24 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 | `weergave` | `grafiek_richting` | Richting/ligging van een grafiek (standaard verticaal, vul "horizontaal" in voor horizontale grafiek) |
 | `weergave` | `legenda_positie` | Positie van legenda (opties aanvullen, "n" = geen legenda) |
 
+
+### Meerdere waarden per regel
+
+In de kolommen `variabele`, `waarde`, `data_id`, `gebiedsniveau_id` en `tijd_waarde` van
+het slideconfiguratie-tabblad kun je meerdere waarden in één cel zetten, gescheiden door
+een puntkomma (`;`). Spaties voor en na de puntkomma worden genegeerd, dus `A; B` is
+hetzelfde als `A;B`.
+
+Bij het laden wordt elke regel uitgewerkt tot één regel per combinatie van waarden.
+`variabele` en `waarde` moeten dan evenveel waarden bevatten: de eerste variabele hoort
+bij de eerste waarde, de tweede bij de tweede, enzovoort. Een afwijking wordt gemeld
+tijdens de validatie, samen met de overige configuratiefouten.
+
+Voorbeeld: één regel met `variabele` = `LBAGK3S20; LBAGK3S27` en `waarde` = `1; 1`
+levert twee slide-rijen op, één per variabele.
+
+Rijen zonder waarden (zoals een titelpagina of inhoudsopgave) blijven één regel en
+kregen `NA` in deze kolommen.
 
 ### Weegtypes
 

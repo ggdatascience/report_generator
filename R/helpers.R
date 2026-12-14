@@ -5,11 +5,9 @@ progress_step <- function(message) {
 }
 
 get_required_variables <- function(config) {
-  
-  slide_configs <- get_slide_configs(config)
-  
+
   slide_vars <- purrr::map_dfr(
-    slide_configs,
+    get_slide_configs(config),
     ~ dplyr::bind_rows(
       dplyr::select(.x, data_id, variable = variabele),
       dplyr::select(.x, data_id, variable = uitsplitsing_variabele),
@@ -71,16 +69,17 @@ get_report_config <- function(config, report_id) {
   
 }
 
+# Alle slide-config-tabbladen, genest per tabblad_id.
 get_slide_configs <- function(config) {
-  
-  config[config$rapportages$tabblad_id]
-  
+
+  config$slide_configs
+
 }
 
 
 get_slide_config_by_tab <- function(config, tabblad_id) {
 
-  config[[tabblad_id]]
+  config$slide_configs[[tabblad_id]]
 
 }
 

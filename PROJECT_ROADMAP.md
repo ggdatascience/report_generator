@@ -20,6 +20,26 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] **Fix config.R:** get_file_paths replaced by get_data_file_plan (helpers.R); validate_slide_configs now takes (slide_configs, required_columns)
 - [x] Add cli to REQUIRED_PACKAGES in constants.R
 
+## Phase 1.5: Unnest Slide Configs (af)
+
+- [x] Slide-configs kunnen meerdere waarden per cel bevatten (`;`-gescheiden) in `variabele`,
+      `waarde`, `data_id`, `gebiedsniveau_id` en `tijd_waarde`
+- [x] `unnest_slide_configs()` in config.R: splitst en trimt tekstkolommen, nest `tijd_waarde`
+      row-wise mee (numeriek, dus niet te splitsen), coerceert `waarde` en `tijd_waarde` naar numeriek
+- [x] Rijen zonder waarden blijven één regel met NA's (titel- en inhoudsopgaven)
+- [x] `check_split_lengths()` meldt afwijkende lengtes van `variabele` vs `waarde` als fouten-tibble
+      i.p.v. een abort; meegenomen in `assert_valid()` samen met de overige configuratiefouten
+- [x] `load_config()` stelt `config$slide_configs` (named list per tabblad_id) en
+      `config$slide_config_errors` beschikbaar; sheetnamen komen uit `rapportages$tabblad_id`
+      (niet gehardcoded), met een abort als een tabblad_id niet in het workbook voorkomt
+- [x] helpers.R: `get_slide_configs()` / `get_slide_config_by_tab()` lezen uit `config$slide_configs`
+- [x] Documentatie: README-sectie "Meerdere waarden per regel"
+- [x] Getest op beide config-workbooks (één slide-tabblad en twee slide-tabbladen) en op
+      edge cases (meerdere waarden in `data_id`, spaties rond de scheiding, lengte-afwijking)
+- [ ] **Config-nodig:** error-case config `test/Configuratie met fouten in config.xlsx` heeft het
+      rapportage-tabblad hernoemd naar `rapportages_fout`, dus `unnest_slide_configs()` vindt geen
+      slide-tabbladen en de slidevalidatie draait leeg. Naam terugzetten naar `rapportages`.
+
 ## Phase 2: Finalize Config Schema & Validation
 
 - [ ] Define type column values (e.g., barchart, datum, tekst) and add to constants.R
@@ -28,10 +48,12 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
   - [x] Required columns per sheet (via REQUIRED_TABLES)
   - [ ] Enum checks: weging_type in WEGING_TYPES, grafiek_richting in GRAFIEK_RICHTINGEN
   - [ ] Cross-references:
-    - rapportages.tabblad_id -> exists as sheet in config
+    - rapportages.tabblad_id -> exists as sheet in config (nu afgehandeld in unnest_slide_configs: abort bij ontbrekend tabblad)
     - slides.data_id -> exists in data sheet
     - slides.(data_id, gebiedsniveau_id) -> exists in distinct(gebiedsniveaus) (use anti_join)
-    - weergave.tabblad_id -> exists as sheet in config
+    - weergave.tabblad_id -> exists in slide_configs (let op: momenteel "slides Zandwijk" in weergave
+      tegen "slides" in rapportages — deze sleutels komen niet overeen, dus weergave instelt worden
+      niet gevonden en de standaardwaarden gebruikt)
   - [ ] Uniqueness: rapportage_id, data_id, (slide_id, placeholder_id) per tabblad
 - [x] Validation returns list of errors (not stop() per error) -> user sees all at once (assert_valid)
 - [ ] Create reference config/config.xlsx that passes validation
@@ -128,4 +150,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       Replaced by `get_slide_config_by_tab(config, tabblad_id)`; `get_weergave`,
       `get_slide_names`, and `get_content_data` removed.
 - [ ] No unit tests; test/ only has error-case xlsx configs
+- [x] ~~Stray `??mschart::mschart_theme` token aan het einde van layout.R~~ Verwijderd.
+- [ ] `type`-waarden in de config zijn `slide`, `text` en `barchart`, maar `generate_content()`
+      switcht op `staafgrafiek`, `datum` en `inhoudsopgave`. Geen van de config-typen wordt
+      herkend; elke placeholder geeft een "Onbekend type"-fout.
 - [ ] `build_ms_barchart` hardcodes `pct` column and `0%` format — won't work for non-percentage charts

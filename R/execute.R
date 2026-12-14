@@ -11,14 +11,13 @@ run_report_pipeline <- function(
   
   progress_step("Configuratie laden")
   config <- load_config(config_path)
-  slide_configs <- get_slide_configs(config)
 
   progress_step("Configuratie valideren")
   config_errors <- validate_config(config)
-  slide_config_errors <- validate_slide_configs(slide_configs)
+  slide_config_errors <- validate_slide_configs(get_slide_configs(config))
 
   combined_config_errors <- dplyr::bind_rows(
-    config_errors, slide_config_errors
+    config_errors, slide_config_errors, config$slide_config_errors
   )
 
   assert_valid(combined_config_errors, "Configuratie")

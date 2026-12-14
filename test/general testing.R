@@ -18,7 +18,7 @@ COLOR_PALETTE <- c('#4450C6', '#FABD15', '#FF6200', '#36B03F', '#E3032C', '#6EA6
 
 # Testen ------------------------------------------------------------------
 
-config <- load_config(CONFIG_PATH)
+config <- load_config("config/configuratie OKO figurenboek 2026.xlsx")
 slide_configs <- get_slide_configs(config)
 required_variables <- get_required_variables(config)
 data_list <- load_all_data(config, required_variables, DATA_DIR)
@@ -26,7 +26,7 @@ computation_plan <- create_computation_plan(config$data, config$gebiedsniveaus, 
 counts <- compute_all_counts(data_list, computation_plan)
 results <- compute_all_percentages(counts)
 
-
+slide_configs$slides |> View()
 counts[1:5,]
 
 config$labels
@@ -34,5 +34,5 @@ config$labels
 
 report_data <- get_report_data(results, config$gebiedsniveaus, report_id = "Zandwijk")
 
-View(get_placeholder_data(report_data, get_slide_config_by_tab(config, "slides Zandwijk"), slide_id = 4, placeholder_id = "Grafiek 1"))
+View(get_placeholder_data(report_data, get_slide_config_by_tab(config, "slides"), slide_id = 4, placeholder_id = "Grafiek"))
 

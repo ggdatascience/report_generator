@@ -24,7 +24,176 @@ load_config <- function(path) {
 
   sheetnames <- readxl::excel_sheets(path)
 
-  read_xlsx_sheets(path, sheetnames)
+  config <- read_xlsx_sheets(path, sheetnames)
+
+  result <- unnest_slide_configs(config)
+  config$slide_configs <- result$slide_configs
+  config$slide_config_errors <- result$errors
+
+  config
+
+}
+
+# Naam van het tabblad met basis-configuratietabbladen (rapportages, data, ...).
+CONFIG_TABBLAD <- "rapportages"
+
+# Kolommen in de slide-configs waar meerdere waarden op een rij kunnen staan,
+# gescheiden door een puntkomma. Alleen tekstkolommen kunnen hierop gesplitst
+# worden; numerieke kolommen gaan per regel mee het meervoud uit.
+MULTI_VALUE_COLUMNS <- c("variabele", "waarde", "data_id", "gebiedsniveau_id", "tijd_waarde")
+
+# Alle kolommen die bij het uitnesten worden meegenomen.
+UNNEST_COLUMNS <- MULTI_VALUE_COLUMNS
+
+# Werk elke slide-config (tabblad die in rapportages$tabblad_id staat) om naar
+# één rij per variabele-combinatie. Cellen mogen meerdere waarden bevatten,
+# gescheiden door ";" (spaties worden getrimd). Slides zonder waarden (zoals
+# titel- en inhoudsopgaven) blijven één rij met NA's.
+# Geeft een list terug met $slide_configs (named list, één entry per tabblad)
+# en $errors (validate-config-formaat).
+unnest_slide_configs <- function(config) {
+
+  tabbladen <- unique(config[[CONFIG_TABBLAD]]$tabblad_id)
+  tabbladen <- purrr::keep(tabbladen, ~ !is.na(.x) && .x != "")
+
+  if (!all(tabbladen %in% names(config))) {
+    rlang::abort(paste(
+      "Tabblad_id uit rapportages komt niet voor in het workbook:",
+      paste(setdiff(tabbladen, names(config)), collapse = ", ")
+    ))
+  }
+
+  results <- purrr::map(config[tabbladen], unnest_slide_config)
+
+  list(
+    slide_configs = purrr::map(results, "slides"),
+    errors = purrr::map_dfr(results, "errors")
+  )
+
+}
+
+unnest_slide_config <- function(slides) {
+
+  unnest_kolommen <- intersect(UNNEST_COLUMNS, names(slides))
+
+  # Tekstkolommen splitsen op ";". Overige kolommen (bijv. numerieke tijd_waarde)
+  # worden per bronrij herhaald, omdat ze niet gesplitst kunnen worden.
+  split_cols <- unnest_kolommen[purrr::map_lgl(slides[unnest_kolommen], is.character)]
+  pass_cols <- setdiff(unnest_kolommen, split_cols)
+
+  # Slides zonder waarden (zoals titel- en inhoudsopgaven) blijven één rij met NA's.
+  cel_met_waarde <- function(x) !is.na(x) && trimws(x) != ""
+
+  heeft_waarden <- if (length(split_cols) > 0) {
+    velden <- lapply(slides[split_cols], as.character)
+    purrr::pmap_lgl(velden, function(...) any(purrr::map_lgl(list(...), cel_met_waarde)))
+  } else {
+    rep(TRUE, nrow(slides))
+  }
+
+  meervoud <- if (length(split_cols) > 0) {
+    purrr::pmap_int(slides[split_cols], split_count_row)
+  } else {
+    rep(1L, nrow(slides))
+  }
+
+  # Rijen met waarden splitsen; kolommen die niet gesplitst worden worden herhaald.
+  bron <- slides[heeft_waarden, ]
+  meervoud <- meervoud[heeft_waarden]
+
+  gesplitst <- if (length(split_cols) > 0) {
+    bron |>
+      dplyr::mutate(dplyr::across(dplyr::all_of(split_cols), ~ strsplit(.x, ";", fixed = TRUE))) |>
+      tidyr::unnest(dplyr::all_of(split_cols)) |>
+      dplyr::mutate(dplyr::across(dplyr::all_of(split_cols), trimws))
+  } else {
+    bron
+  }
+
+  for (col in pass_cols) {
+    gesplitst[[col]] <- rep(bron[[col]], times = meervoud)
+  }
+
+  # Cellen die leeg zijn (NA of "") worden NA.
+  if (length(split_cols) > 0) {
+    leeg <- split_cols[purrr::map_lgl(split_cols, \(col) any(is.na(gesplitst[[col]])))]
+    if (length(leeg) > 0) {
+      gesplitst <- gesplitst |>
+        dplyr::mutate(dplyr::across(dplyr::all_of(leeg), ~ tidyr::replace_na(.x, NA_character_)))
+    }
+  }
+
+  # Rijen zonder waarden weer toevoegen, als één rij met NA's in de geneste kolommen.
+  zonder <- slides[!heeft_waarden, , drop = FALSE]
+  if (nrow(zonder) > 0) {
+    zonder[intersect(UNNEST_COLUMNS, names(zonder))] <-
+      lapply(intersect(UNNEST_COLUMNS, names(zonder)), \(col) NA)
+    gesplitst <- dplyr::bind_rows(gesplitst, zonder[, names(gesplitst)])
+  }
+
+  mismatches <- check_split_lengths(slides)
+
+  slides_out <- gesplitst |>
+    dplyr::mutate(
+      waarde = as.numeric(waarde),
+      tijd_waarde = as.numeric(tijd_waarde)
+    )
+
+  list(slides = slides_out, errors = mismatches)
+
+}
+
+# Aantal elementen na splitzen van één bronrij over de splitkolommen.
+split_count_row <- function(...) {
+
+  waarden <- list(...)
+  texts <- purrr::keep(waarden, ~ is.character(.x) && !is.na(.x) && trimws(.x) != "")
+
+  if (length(texts) == 0) return(1L)
+
+  purrr::map_int(texts, split_count) |> max()
+
+}
+
+# Vergelijkt per bronrij het aantal elementen na splitzen van variabele en waarde.
+# Geeft een tibble met afwijkingen terug (validate-config-formaat), of een lege tibble.
+check_split_lengths <- function(slides) {
+
+  # alleen tekstkolommen zijn splitsbaar; een numerieke waarde telt als één element.
+  tekst <- purrr::map_lgl(slides[c("variabele", "waarde")], is.character)
+
+  lengths <- slides |>
+    dplyr::mutate(
+      n_variabele = if (tekst[["variabele"]]) purrr::map_int(variabele, split_count) else rep(1L, dplyr::n()),
+      n_waarde = if (tekst[["waarde"]]) purrr::map_int(waarde, split_count) else rep(1L, dplyr::n())
+    ) |>
+    dplyr::filter(n_variabele != n_waarde)
+
+  if (nrow(lengths) == 0) {
+    return(tibble::tibble(
+      slide_id = integer(),
+      placeholder_id = character(),
+      probleem = character(),
+      details = character()
+    ))
+  }
+
+  lengths |>
+    dplyr::transmute(
+      slide_id,
+      placeholder_id,
+      probleem = "aantal variabelen en waarden is niet gelijk",
+      details = paste0(n_variabele, " variabelen vs ", n_waarde, " waarden")
+    )
+
+}
+
+# Aantal elementen na splitzen op ";". NA of leeg telt als één element.
+split_count <- function(x) {
+
+  if (is.na(x) || trimws(x) == "") return(1L)
+
+  length(strsplit(x, ";", fixed = TRUE)[[1]])
 
 }
 
@@ -32,13 +201,14 @@ validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SL
 
   purrr::map_dfr(names(slide_configs), \(tabblad_id) {
     missing <- find_missing_elements(required_columns, names(slide_configs[[tabblad_id]]))
-    if (!is.null(missing)) {
-      tibble::tibble(
-        tabblad = tabblad_id,
-        probleem = "kolom ontbreekt",
-        ontbrekende_kolom = missing
-      )
+    if (is.null(missing)) {
+      return(NULL)
     }
+    tibble::tibble(
+      tabblad = tabblad_id,
+      probleem = "kolom ontbreekt",
+      ontbrekende_kolom = missing
+    )
   })
 
 }
