@@ -9,8 +9,8 @@ list.files(path = 'R',
   purrr::walk(source)
 
 # Instellingen -----------------------------------------------------------
-MIN_SUBGROUP_N <- 30
-MIN_CELL_N <- 5
+MIN_SUBGROUP_N <- 70
+MIN_CELL_N <- 2
 
 GLOBAL_FONT <- "Century Gothic"
 COLOR_PALETTE <- c('#4450C6', '#FABD15', '#FF6200', '#36B03F', '#E3032C', '#6EA6FF')
