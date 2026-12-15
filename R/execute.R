@@ -1,7 +1,7 @@
 # Voert de volledige rapportage-pipeline uit: valideer packages en configuratie,
 # laad data, bereken resultaten, genereer content, render rapportages en schrijf het logboek.
 run_report_pipeline <- function(
-  config_path = CONFIG_PATH, 
+  config_path, 
   data_dir = DATA_DIR, 
   output_dir = OUTPUT_DIR, 
   save_results = TRUE) {
