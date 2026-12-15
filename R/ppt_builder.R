@@ -46,11 +46,15 @@ save_report <- function(report, output_dir) {
 
 # Door alle rapportages; een fout geeft een waarschuwing in plaats van de batch te stoppen.
 build_all_reports <- function(config, results, output_dir) {
-
+  
   create_dir(output_dir)
-
+  
   purrr::walk(config$rapportages$rapportage_id, function(report_id) {
-
+    
+    start <- Sys.time()
+    
+    cli::cli_alert_info("Rapportage {report_id} maken...")
+    
     tryCatch(
       save_report(prepare_report(config, results, report_id), output_dir),
       error = function(e) {
@@ -59,5 +63,9 @@ build_all_reports <- function(config, results, output_dir) {
         )
       }
     )
+    
+    duur <- round(as.numeric(difftime(Sys.time(), start, units = "secs")), 1)
+    
+    cli::cli_alert_success("Rapportage {report_id} gemaakt [{duur}s]")
   })
 }
