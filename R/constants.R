@@ -2,7 +2,6 @@
 REQUIRED_PACKAGES <- c("cli", "dplyr", "ggplot2", "haven", "knitr", "labelled", "mschart", "officer", "purrr", "rlang", "readxl", "tidyr")
 
 # Pad-constanten
-CONFIG_PATH <- "config/configuratie OKO figurenboek 2026.xlsx"
 TEMPLATES_DIR <- "templates"
 OUTPUT_DIR <- "output"
 DATA_DIR <- "data"
