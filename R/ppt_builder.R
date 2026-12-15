@@ -16,6 +16,8 @@ build_report <- function(report) {
     pptx <- officer::on_slide(pptx, index = slide_id)
 
     for (element in split(slide_rows, seq_len(nrow(slide_rows)))) {
+      
+      if (element$type == "slide") next
 
       data    <- get_placeholder_data(report$report_data, report$slide_config,
                                       element$slide_id, element$placeholder_id)

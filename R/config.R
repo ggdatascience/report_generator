@@ -73,6 +73,9 @@ unnest_slide_configs <- function(config) {
 }
 
 unnest_slide_config <- function(slides) {
+  
+  slides <- slides |>
+    dplyr::mutate(.rij_id = dplyr::row_number())
 
   unnest_kolommen <- intersect(UNNEST_COLUMNS, names(slides))
 
@@ -134,11 +137,12 @@ unnest_slide_config <- function(slides) {
   mismatches <- check_split_lengths(slides)
 
   slides_out <- gesplitst |>
+    dplyr::arrange(.rij_id) |>
+    dplyr::select(-.rij_id) |>
     dplyr::mutate(
       waarde = as.numeric(waarde),
       tijd_waarde = as.numeric(tijd_waarde)
     )
-
   list(slides = slides_out, errors = mismatches)
 
 }

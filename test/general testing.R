@@ -25,13 +25,7 @@ computation_plan <- create_computation_plan(config$data, config$gebiedsniveaus, 
 counts <- compute_all_counts(data_list, computation_plan)
 results <- compute_all_percentages(counts)
 
-slide_configs$slides |> View()
-counts[1:5,]
+prepare_report(config, results, "Zandwijk")
 
-config$labels
-
-
-report_data <- get_report_data(results, config$gebiedsniveaus, report_id = "Zandwijk")
-
-View(get_placeholder_data(report_data, get_slide_config_by_tab(config, "slides Zandwijk"), slide_id = 4, placeholder_id = "Grafiek 1"))
-
+build_slide_plan(slide_configs$slides, config$weergave) |> View()
+config$slides |> View()
