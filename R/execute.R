@@ -14,7 +14,8 @@ run_report_pipeline <- function(
 
   progress_step("Configuratie valideren")
   config_errors <- validate_config(config)
-  slide_config_errors <- validate_slide_configs(get_slide_configs(config))
+  slide_configs <- get_slide_configs(config)
+  slide_config_errors <- validate_slide_configs(slide_configs)
 
   combined_config_errors <- dplyr::bind_rows(
     config_errors, slide_config_errors, config$slide_config_errors
