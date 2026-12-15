@@ -35,5 +35,5 @@ apply_chart_style <- function(graph,
     mschart::chart_data_labels(show_val = data_labels, num_fmt = "0%", position = label_position) |>
     mschart::chart_labels_text(officer::fp_text(font.size = 8, font.family = font, color = label_color)) |>
     mschart::set_theme(build_chart_theme(font = font, legend_position = legend_position)) |>
-    mschart::chart_settings(dir = dir, table = TRUE)
+    mschart::chart_settings(dir = dir)
 }
