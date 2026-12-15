@@ -10,16 +10,17 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 ### Stappenplan voor OKO figurenboek
 
 > 1.  Klik rechtsboven op de pagina op de groene knop met de tekst `<> Code`. Kies dan onderaan in het drop down-menu de optie `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit je wilt werken.
-> 2.  In de map `config` staat de standaard configuratie genaamd `configuratie.xlsx`. Open dit bestand.
-> 3.  Vul op het tabblad `rapportages` in welke rapportages (= figurenboeken) je wil aanmaken.
-> 4.  Vul op het tabblad `data` in welke databestand je gebruikt.
-> 5.  Vul op het tabblad `gebiedsniveaus` per rapportage in welke gebiedsniveaus moeten worden gebruikt.
-> 6.  Optionele aanpassing: Standaard gebruikt het script SPSS waarde labels in de output. Wil je deze in de output aanpassen dan vul je het  tabblad `labels` in. Voor het figurenboek is dit al ingevuld en hoeft dus niet aangepast te worden (tenzij je andere labels wilt gebruiken).
-> 7.  Haal uit het tabblad `slides` alle regels die indicatoren bevatten die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je maar een deel van OKO-vragen gesteld. Let bij het verwijderen op dat de nummering van de kolom `slide_id` nog klopt. Haal je alle figuren van een slide weg en daarmee de hele slide dan moet je de nummering in `slide_id` aanpassen.
-> 8.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn aanpasbaar via het tabblad `weergave`.
-> 9.  Open in de uitgepakte map het R Project file genaamd `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
-> 10.  Voer de code in main.R uit.
-> 11.  De figurenboeken worden opgeslagen in de map `output`.
+> 2.  Open het bestand `report_generator.Rproj` en vervolgens het script `main.R`. Voer de code in `main.R` eerst uit met de opgegeven configuratie. Deze genereert op basis van nepdata een rapportage en resultatentabel. Op deze manier kun je toetsen of het script werkt. Doe hierna pas aanpassingen aan de Excel configuratie.
+> 3.  In de map `config` staat de standaard configuratie genaamd `configuratie.xlsx`. Open dit bestand.
+> 4.  Vul op het tabblad `rapportages` in welke rapportages (= figurenboeken) je wil aanmaken.
+> 5.  Vul op het tabblad `data` in welke databestand je gebruikt.
+> 6.  Vul op het tabblad `gebiedsniveaus` per rapportage in welke gebiedsniveaus moeten worden gebruikt.
+> 7.  Optionele aanpassing: Standaard gebruikt het script SPSS waarde labels in de output. Wil je deze in de output aanpassen dan vul je het  tabblad `labels` in. Voor het figurenboek is dit al ingevuld en hoeft dus niet aangepast te worden (tenzij je andere labels wilt gebruiken).
+> 8.  Haal uit het tabblad `slides` alle regels die indicatoren bevatten die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je maar een deel van OKO-vragen gesteld. Let bij het verwijderen op dat de nummering van de kolom `slide_id` nog klopt. Haal je alle figuren van een slide weg en daarmee de hele slide dan moet je de nummering in `slide_id` aanpassen.
+> 9.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn aanpasbaar via het tabblad `weergave`.
+> 10.  Open in de uitgepakte map het R Project file genaamd `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
+> 11.  Voer de code in main.R uit.
+> 12.  De figurenboeken worden opgeslagen in de map `output`.
 
 ### Tabbladen configuratie
 
