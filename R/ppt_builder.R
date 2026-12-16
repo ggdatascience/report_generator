@@ -45,27 +45,50 @@ save_report <- function(report, output_dir) {
 }
 
 # Door alle rapportages; een fout geeft een waarschuwing in plaats van de batch te stoppen.
+# Geeft per rapportage terug of deze geslaagd is, met bestandsnaam en foutmelding.
 build_all_reports <- function(config, results, output_dir) {
-  
+
   create_dir(output_dir)
-  
-  purrr::walk(config$rapportages$rapportage_id, function(report_id) {
-    
-    start <- Sys.time()
-    
-    cli::cli_alert_info("Rapportage {report_id} maken...")
-    
+
+  report_ids <- config$rapportages$rapportage_id
+
+  cli::cli_progress_bar(
+    name = "Rapportages maken en opslaan",
+    total = length(report_ids)
+  )
+
+  purrr::map(report_ids, function(report_id) {
+
+    bestandsnaam <- get_report_config(config, report_id)$bestandsnaam_rapportage
+
     tryCatch(
-      save_report(prepare_report(config, results, report_id), output_dir),
+      {
+        save_report(prepare_report(config, results, report_id), output_dir)
+
+        cli::cli_progress_done()
+
+        list(
+          rapportage_id = report_id,
+          gelukt = TRUE,
+          bestandsnaam = bestandsnaam,
+          fout = NULL
+        )
+      },
       error = function(e) {
+
+        cli::cli_progress_done()
+
         cli::cli_alert_warning(
-          "Rapportage {report_id} failed: {conditionMessage(e)}"
+          "Rapportage {report_id} mislukt: {conditionMessage(e)}"
+        )
+
+        list(
+          rapportage_id = report_id,
+          gelukt = FALSE,
+          bestandsnaam = bestandsnaam,
+          fout = conditionMessage(e)
         )
       }
     )
-    
-    duur <- round(as.numeric(difftime(Sys.time(), start, units = "secs")), 1)
-    
-    cli::cli_alert_success("Rapportage {report_id} gemaakt [{duur}s]")
   })
 }

@@ -141,8 +141,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
     - a. Load template from config (bestandsnaam_template)
     - b. For each slide row: prepare_report -> build_report (get_placeholder_data -> generate_content -> ph_with)
     - c. Save to output/ with bestandsnaam_rapportage (save_report via print(target=))
-  - [ ] write_report_log()
-- [x] Progress reporting (cli::cli_progress_step per phase)
+- [x] Progress reporting (cli::cli_progress_step per phase; cli_progress_bar during
+      build_all_reports; summary block with success/failure counts and total duration)
 - [x] Error isolation: one bad report doesn't kill the batch
       (`build_all_reports` in ppt_builder.R wraps each report in tryCatch and warns
       via cli::cli_alert_warning instead of aborting)

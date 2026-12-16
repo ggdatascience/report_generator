@@ -1,11 +1,13 @@
 # Voert de volledige rapportage-pipeline uit: valideer packages en configuratie,
-# laad data, bereken resultaten, genereer content, render rapportages en schrijf het logboek.
+# laad data, bereken resultaten, genereer content, render rapportages en schrijf de samenvatting.
 run_report_pipeline <- function(
   config_path, 
   data_dir = DATA_DIR, 
   output_dir = OUTPUT_DIR, 
   save_results = TRUE) {
   
+  pipeline_start <- Sys.time()
+
   progress_step("Beschikbare packages controleren")
   check_required_packages()
   
@@ -43,16 +45,38 @@ run_report_pipeline <- function(
   results <- compute_all_percentages(counts)
 
   progress_step("Rapportages maken en opslaan")
-  build_all_reports(config, results, output_dir)
+  report_results <- build_all_reports(config, results, output_dir)
 
   if (save_results) {
 
     progress_step("Resultatentabel opslaan")
     writexl::write_xlsx(results, path = file.path(output_dir, "Resultatentabel.xlsx"))
-    
+
   }
 
-  # progress_step("Logboek schrijven")
-  # write_report_log()
+  # Samenvatting ----------------------------------------------------------
+
+  n_gezamd <- sum(purrr::map_lgl(report_results, "gelukt"))
+  n_mislukt <- length(report_results) - n_gezamd
+
+  duur <- round(as.numeric(difftime(Sys.time(), pipeline_start, units = "secs")), 1)
+
+  cli::cli_rule("Samenvatting")
+  cli::cli_alert_success(
+    "{n_gezamd} van {length(report_results)} rapportages opgeslagen in {output_dir}"
+  )
+
+  if (n_mislukt > 0) {
+    cli::cli_alert_danger("{n_mislukt} rapportages mislukt:")
+    purrr::walk(report_results, \(r) {
+      if (!r$gelukt) {
+        cli::cli_bullets(c(
+          "!" = "Rapportage {r$rapportage_id}: {r$fout}"
+        ))
+      }
+    })
+  }
+
+  cli::cli_alert_info("Totale doorlooptijd: {duur}s")
 
 }

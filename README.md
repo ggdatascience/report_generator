@@ -47,6 +47,10 @@ genereren. Deze repo is een rewrite van
 > 10. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
 > 11. Voer de code in main.R uit.
 > 12. De figurenboeken worden opgeslagen in de map `output`.
+> 13. Aan het einde toont de pipeline een samenvatting: hoeveel
+>     rapportages zijn opgeslagen, welke zijn mislukt (met reden) en de
+>     totale doorlooptijd. Eén mislukte rapportage stopt de rest van de
+>     batch niet.
 
 ### Tabbladen configuratie
 
