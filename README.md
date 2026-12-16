@@ -1,9 +1,3 @@
----
-editor_options: 
-  markdown: 
-    wrap: 72
----
-
 # report_generator
 
 Tool om met behulp van officer package PowerPoint in bulk rapportages te
@@ -19,7 +13,8 @@ genereren. Deze repo is een rewrite van
 -   Dubbelcheck altijd je output (eventueel steekproefsgewijs) met
     bijvoorbeeld SPSS output.
 -   Loop je tegen problemen aan. Open dan op deze pagina een issue:
-    [GitHub Issues](https://github.com/ggdatascience/report_generator/issues)
+    [GitHub
+    Issues](https://github.com/ggdatascience/report_generator/issues)
 
 ### Stappenplan voor OKO figurenboek
 
@@ -61,7 +56,7 @@ genereren. Deze repo is een rewrite van
 ### Tabbladen configuratie
 
 | Tabblad | Doel |
-|------------------------------------|------------------------------------|
+|----|----|
 | `rapportages` | Welke rapportages te maken |
 | `data` | Welke databestanden te laden (data moet in data/ staan) |
 | `gebiedsniveaus` | Geografische niveaus (gemeente, provincie, land) |
@@ -72,7 +67,7 @@ genereren. Deze repo is een rewrite van
 ### Kolommen configuratie
 
 | Tabblad | Kolom | Doel |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | `rapportages` | `rapportage_id` | Unieke naam voor een rapportage en sleutel voor koppeling met gebiedsniveaus |
 | `rapportages` | `bestandsnaam_rapportage` | Bestandsnaam voor de rapportage (wordt opgeslagen in map output/) |
 | `rapportages` | `bestandsnaam_template` | Bestandsnaam voor het PowerPoint template (wordt opgehaald uit map templates/) |
@@ -135,7 +130,7 @@ De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt
 hoe gewogen wordt:
 
 | `weging_type` | Betekenis |
-|------------------------------------|------------------------------------|
+|----|----|
 | `gebied` | Gebruik `weegfactor_gebied` uit `gebiedsniveaus` |
 | `indicator` | Gebruik `weegfactor_indicator` zoals opgegeven in de slides-sheet |
 | `ongewogen` | Geen weging |
@@ -149,7 +144,7 @@ uitsplitsing_waarde_label, n, n_weighted
 ### Conventies
 
 | Laag | Taal | Voorbeeld |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Configuratie (tabbladen, kolommen) | Nederlands | `rapportages`, `weegfactor_gebied`, `slides_tabblad` |
 | Variabelen in data / placeholders | Zoals in de bron | `GENDER`, `Onderzoeksjaar` |
 | R-code (functienamen, variabelen) | Engels (snake_case) | `compute_counts()`, `weight_variable` |
