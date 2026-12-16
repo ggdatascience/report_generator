@@ -4,7 +4,13 @@
       "*": "allow"
     },
     "edit": {
-      "*.R": "allow"
+      "*.R": "allow",
+      "*.md": "allow"
+    },
+    "bash": {
+      "cd *": "allow",
+      "git log *": "allow",
+      "head *": "allow"
     }
   }
 }

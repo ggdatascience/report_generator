@@ -124,6 +124,20 @@ build_slide_plan <- function(slide_config, weergave_tabblad) {
       limiet_y_as = as.numeric(limiet_y_as)
     )
 
+  # Textkolommen met een character-standaardwaarde (alles behalve limiet_y_as):
+  # readxl leest een volledig lege kolom als logisch, en replace_na kan dan geen
+  # character kwetsen. Daarom deze kolommen altijd naar character casten.
+  # Ontbrekende kolommen (oudere config-workbooks) eerst als NA_character_ toevoegen,
+  # zodat replace_na de standaardwaarden ook daar kan invullen.
+  tekstkolommen <- names(WEERGAVE_DEFAULTS)[purrr::map_lgl(WEERGAVE_DEFAULTS, is.character)]
+  for (kolom in setdiff(tekstkolommen, names(weergave))) {
+    weergave[kolom] <- NA_character_
+  }
+  voorhanden <- intersect(tekstkolommen, names(weergave))
+  if (length(voorhanden) > 0) {
+    weergave[voorhanden] <- lapply(weergave[voorhanden], as.character)
+  }
+
   slide_config |>
     dplyr::distinct(slide_id, slide_indeling, placeholder_id, type, omschrijving) |>
     dplyr::mutate(slide_id = as.numeric(slide_id)) |>

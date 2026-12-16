@@ -47,6 +47,11 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 
 - [ ] Define type column values (e.g., barchart, datum, tekst) and add to constants.R
 - [ ] Define legenda_positie allowed values and add to constants.R
+- [ ] Type enforcement van alle kolommen op één plek als validatie: expliciet schema per
+      tabblad/kolom ( naast REQUIRED_TABLES), centralized coercie in load_config()/validatiefase.
+      Voorkomt readxl-type-inferentie-fallen (volledig lege kolom -> logisch NA, zoals bij
+      grafiek_sortering) en maakt ad-hoc coercies in helpers.R/config.R overbodig; omvat de
+      hieronder staande enum-checks.
 - [ ] Implement validate_config() fully:
   - [x] Required columns per sheet (via REQUIRED_TABLES)
   - [ ] Enum checks: weging_type in WEGING_TYPES, grafiek_richting in GRAFIEK_RICHTINGEN
@@ -93,6 +98,14 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] content_generators.R: build_ms_barchart, get_current_date
 - [x] build_ms_barchart: x-axis tick labels shown only when >1 label on the x-axis (counted on waarde_label); "none" for a single label
 - [x] layout.R: build_chart_theme, apply_chart_style (font, legend, axes, data labels)
+- [x] build_ms_barchart: x-as en legenda-volgorde via factor levels (mschart sorteert anders alfabetisch);
+      `sort_x` parameter ("waarde" = volgorde van voorkomen, "aflopend"/"oplopend" = gesorteerd op
+      totalen procent; bij "aflopend" + horizontale richting omgedraaid zodat de hoogste bovenaan staan).
+      Gewired naar weergave-kolom `grafiek_sortering`
+      (REQUIRED_TABLES + WEERGAVE_DEFAULTS + GRAFIEK_SORTERING in constants.R; generate_content geeft
+      `element$grafiek_sortering` door). **Config-nodig:** kolom `grafiek_sortering` toevoegen aan het
+      weergave-tabblad in de config-workbooks (optioneel; ontbreekt de kolom niet in weergave zelf dan
+      gebruikt replace_na(WEERGAVE_DEFAULTS) "waarde")
 - [x] ppt_builder.R: build_report, save_report, build_all_reports (replaces create_report/create_reports)
 - [x] Wire report building: template from config (bestandsnaam_template), output from bestandsnaam_rapportage
 - [ ] Respect weergave settings: limiet_y_as, grafiek_richting, legenda_positie

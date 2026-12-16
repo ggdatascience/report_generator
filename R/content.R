@@ -9,7 +9,8 @@ generate_content <- function(element, data) {
       title           = element$omschrijving,
       y_limit         = element$limiet_y_as,
       chart_direction = element$grafiek_richting,
-      legend_position = element$legenda_positie
+      legend_position = element$legenda_positie,
+      sort_x          = element$grafiek_sortering
     ),
     datum         = get_current_date(),
     inhoudsopgave = element$omschrijving,
