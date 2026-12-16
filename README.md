@@ -4,13 +4,13 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te
 genereren. Deze repo is een rewrite van
 <https://github.com/ggdatascience/reports_excel_to_powerpoint>.
 
+> [!IMPORTANT]
+> - Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
+> - Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
+
+> 💡 **Loop je tegen problemen aan?** Open dan een issue: [GitHub Issues](https://github.com/ggdatascience/report_generator/issues)
+
 ## Handleiding
-
-### Uitgangspunten
-
-- Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
-- Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
-- Loop je tegen problemen aan? Open dan een issue: [GitHub Issues](https://github.com/ggdatascience/report_generator/issues)
 
 ### Voorbereiding
 
