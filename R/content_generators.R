@@ -15,14 +15,18 @@ get_current_date <- function(format = 2, ...) {
 
 build_ms_barchart <- function(
   data, 
-  title, 
-  tick_label = "nextTo",
+  title,
   y_limit = 1,
   data_labels = TRUE,
   label_position = "outEnd",
   chart_direction = "vertical",
   legend_position = "t") {
   
+  # Tick labels alleen tonen bij meer dan één label op de x-as; bij één label verbergen.
+  # Geteld op waarde_label (de eigenlijke x-as), want variabele telt meerdere
+  # rapportagegebieden per variabele als aparte waarden.
+  tick_label <- if (dplyr::n_distinct(data$waarde_label) > 1) "nextTo" else "none"
+
   has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
   
   groups <- if (has_uitsplitsing) unique(data$uitsplitsing_waarde_label) else unique(data$gebied_waarde_label)

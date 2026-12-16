@@ -86,6 +86,7 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] Chart engine switched from ggplot2 to mschart (native .pptx charts, not images)
 - [x] content.R: generate_content dispatches on type (staafgrafiek, datum, inhoudsopgave)
 - [x] content_generators.R: build_ms_barchart, get_current_date
+- [x] build_ms_barchart: x-axis tick labels shown only when >1 label on the x-axis (counted on waarde_label); "none" for a single label
 - [x] layout.R: build_chart_theme, apply_chart_style (font, legend, axes, data labels)
 - [x] ppt_builder.R: build_report, save_report, build_all_reports (replaces create_report/create_reports)
 - [x] Wire report building: template from config (bestandsnaam_template), output from bestandsnaam_rapportage
