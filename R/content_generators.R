@@ -29,6 +29,13 @@ build_ms_barchart <- function(
   has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
   group_col <- if (has_uitsplitsing) "uitsplitsing_waarde_label" else "gebied_waarde_label"
 
+  # Onderdrukte waarden (show_pct FALSE, o.b.v. MIN_CELL_N / MIN_SUBGROUP_N) worden
+  # niet weggefilterd maar als lege plek getoond: pct = NA (geen staaf,
+  # geen data-label). De categorie zelf blijft zichtbaar op de x-as.
+  onderdrukt <- !is.na(data$show_pct) & !data$show_pct
+  data$pct[onderdrukt] <- NA_real_
+  data$pct_weighted[onderdrukt] <- NA_real_
+
   # Volgorde van de x-as bepalen. mschart sorteert character kolommen alfabetisch,
   # dus de gewenste volgorde wordt vastgelegd via factor levels.
   if (sort_x == "waarde") {
@@ -39,11 +46,12 @@ build_ms_barchart <- function(
     # per categorie per definitie 1 (pct is een aandeel binnen de categorie), dus
     # sorteren op de som onderscheidt niets. Met uitsplitsing is de x-as-volgorde
     # gedeeld over alle groepen; "laag naar hoog" betekent dan dat de categorie
-    # met de laagste hoogste staaf vooraan staat.
+    # met de laagste hoogste staaf vooraan staat. Onderdrukte waarden (NA) sturen
+    # de sortering niet: alleen niet-onderdrukte cellen tellen mee.
     richting <- if (sort_x == "aflopend") dplyr::desc else identity
     x_order <- data |>
       dplyr::group_by(waarde_label) |>
-      dplyr::summarise(sleutel = max(pct), .groups = "drop") |>
+      dplyr::summarise(sleutel = max(pct, na.rm = TRUE), .groups = "drop") |>
       dplyr::arrange(richting(sleutel)) |>
       dplyr::pull(waarde_label)
   }

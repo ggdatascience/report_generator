@@ -87,8 +87,9 @@ get_slide_config_by_tab <- function(config, tabblad_id) {
 }
 
 # One row per (slide_id, placeholder_id, variabele, waarde, uitsplitsing_variabele),
-# gekoppeld aan de berekende resultaten voor die rapportage. Rijen die niet getoond
-# mogen worden (show_pct FALSE, o.b.v. MIN_CELL_N / MIN_SUBGROUP_N) worden weggelaten.
+# gekoppeld aan de berekende resultaten voor die rapportage. Ook rijen die niet getoond
+# mogen worden (show_pct FALSE, o.b.v. MIN_CELL_N / MIN_SUBGROUP_N) worden teruggegeven;
+# de content generators beslissen hoe onderdrukking zichtbaar wordt (lege plek in de grafiek).
 get_placeholder_data <- function(report_data, slide_config, slide_id, placeholder_id) {
 
   slide_rows <- slide_config |>
@@ -97,8 +98,7 @@ get_placeholder_data <- function(report_data, slide_config, slide_id, placeholde
     dplyr::distinct()
 
   report_data |>
-    dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebiedsniveau_id")) |>
-    dplyr::filter(is.na(show_pct) | show_pct)
+    dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebiedsniveau_id"))
 }
 
 # Placeholder-rijen gekoppeld aan weergave-instellingen, met standaardwaarden voor ontbrekende rijen.
