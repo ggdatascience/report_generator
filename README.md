@@ -99,7 +99,7 @@ genereren. Deze repo is een rewrite van
 | `weergave` | `limiet_y_as` | Getal tussen 0 en 1 die de hoogte van de y-as aangeeft (1: as loopt tot 100%) |
 | `weergave` | `grafiek_richting` | Richting/ligging van een grafiek (standaard verticaal, vul "horizontaal" in voor horizontale grafiek) |
 | `weergave` | `legenda_positie` | Positie van legenda: mschart-positiecodes, bijvoorbeeld "t" (boven, standaard) of "n" (geen legenda) |
-| `weergave` | `grafiek_sortering` | Sortering van de x-as van een staafgrafiek: "waarde" = volgorde van voorkomen in de data (standaard), "aflopend" = hoogste totalen procent eerst, "oplopend" = laagste totalen procent eerst (bij horizontale grafiek wordt bij "aflopend" de volgorde omgedraaid zodat de hoogste waarden bovenaan staan) |
+| `weergave` | `grafiek_sortering` | Sortering van de x-as van een staafgrafiek: "waarde" = volgorde van voorkomen in de data (standaard), "aflopend" = hoogste totalen procent eerst, "oplopend" = laagste totalen procent eerst (bij een horizontale grafiek wordt de volgorde bij elke sorteervolgorde omgedraaid, zodat de visuele volgorde van boven naar onder overeenkomt met de gekozen sortering) |
 | `weergave` | `grafiek_tick_label` | Positie van tick labels op de x-as van een staafgrafiek: "nextTo" (standaard), "none" (verbergen), "low" of "high" |
 
 ### Meerdere waarden per regel
