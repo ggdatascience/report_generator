@@ -52,8 +52,10 @@ build_ms_barchart <- function(
       dplyr::arrange(richting(sleutel)) |>
       dplyr::pull(waarde_label)
     # Bij horizontale staafdiagrammen rendert PowerPoint de eerste categorie
-    # onderaan; omgekeerde volgorde zorgt dat de hoogste procenten bovenaan staan.
-    if (sort_x == "aflopend" && chart_direction == "horizontaal") x_order <- rev(x_order)
+    # onderaan. De volgorde wordt daarom volledig omgekeerd (voor zowol oplopend
+    # als aflopend), zodat de visuele volgorde van boven naar onder overeenkomt
+    # met de gekozen sorteervolgorde: oplopend = laag bovenaan, aflopend = hoog bovenaan.
+    if (chart_direction == "horizontaal") x_order <- rev(x_order)
   }
 
   # Legenda (serievolsorde) volgt de factor levels van de groepskolom:
