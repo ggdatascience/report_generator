@@ -32,6 +32,6 @@ GRAFIEK_RICHTINGEN <- c("verticaal", "horizontaal")
 WEERGAVE_DEFAULTS <- list(
   limiet_y_as = 1,
   grafiek_richting = "verticaal",
-  legenda_positie = "b"
+  legenda_positie = "t"
 )
 

@@ -20,13 +20,13 @@ build_ms_barchart <- function(
   data_labels = TRUE,
   label_position = "outEnd",
   chart_direction = "vertical",
-  legend_position = "t") {
+  legend_position) {
   
   # Tick labels alleen tonen bij meer dan één label op de x-as; bij één label verbergen.
   # Geteld op waarde_label (de eigenlijke x-as), want variabele telt meerdere
   # rapportagegebieden per variabele als aparte waarden.
-  tick_label <- if (dplyr::n_distinct(data$waarde_label) > 1) "nextTo" else "none"
-
+  # tick_label <- if (dplyr::n_distinct(data$waarde_label) > 1) "nextTo" else "none"
+  tick_label <- "nextTo"
   has_uitsplitsing <- all(!is.na(data$uitsplitsing_variabele))
   
   groups <- if (has_uitsplitsing) unique(data$uitsplitsing_waarde_label) else unique(data$gebied_waarde_label)

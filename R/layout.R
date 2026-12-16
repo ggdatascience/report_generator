@@ -1,4 +1,4 @@
-build_chart_theme <- function(font = GLOBAL_FONT, legend_position = "t") {
+build_chart_theme <- function(font = GLOBAL_FONT, legend_position) {
   mschart::mschart_theme(
     main_title      = officer::fp_text(font.size = 9, bold = TRUE, font.family = font, color = "black"),
     axis_title_x    = officer::fp_text(font.size = 9, font.family = font),
@@ -22,7 +22,7 @@ apply_chart_style <- function(graph,
                               label_position = "outEnd",
                               label_color = "black",
                               font = GLOBAL_FONT,
-                              legend_position = "t") {
+                              legend_position) {
   # Config gebruikt Nederlandse waarden ("verticaal"/"horizontaal");
   # OOXML kent alleen "vertical"/"horizontal".
   dir <- if (chart_direction == "horizontaal") "horizontal" else "vertical"
