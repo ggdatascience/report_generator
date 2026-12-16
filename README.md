@@ -1,31 +1,67 @@
+---
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
 # report_generator
-Tool om met behulp van officer package PowerPoint in bulk rapportages te genereren. Deze repo is een rewrite van https://github.com/ggdatascience/reports_excel_to_powerpoint.
+
+Tool om met behulp van officer package PowerPoint in bulk rapportages te
+genereren. Deze repo is een rewrite van
+<https://github.com/ggdatascience/reports_excel_to_powerpoint>.
 
 ## Handleiding
 
 ### Uitgangspunten
-- Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
-- Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
+
+-   Dit script gaat ervan uit dat je de landelijke indicator- en OKO
+    SPPS-syntaxen over je databestand hebt gerund.
+-   Dubbelcheck altijd je output (eventueel steekproefsgewijs) met
+    bijvoorbeeld SPSS output.
+-   Loop je tegen problemen aan. Open dan op deze pagina een issue:
+    [GitHub Issues](https://github.com/ggdatascience/report_generator/issues)
 
 ### Stappenplan voor OKO figurenboek
 
-> 1.  Klik rechtsboven op de pagina op de groene knop met de tekst `<> Code`. Kies dan onderaan in het drop down-menu de optie `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit je wilt werken.
-> 2.  Open het bestand `report_generator.Rproj` en vervolgens het script `main.R`. Voer de code in `main.R` eerst uit met de opgegeven configuratie. Deze genereert op basis van nepdata een rapportage en resultatentabel. Op deze manier kun je toetsen of het script werkt. Doe hierna pas aanpassingen aan de Excel configuratie.
-> 3.  In de map `config` staat de standaard configuratie genaamd `configuratie.xlsx`. Open dit bestand.
-> 4.  Vul op het tabblad `rapportages` in welke rapportages (= figurenboeken) je wil aanmaken.
+> 1.  Klik rechtsboven op de pagina op de groene knop met de tekst
+>     `<> Code`. Kies dan onderaan in het drop down-menu de optie
+>     `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit
+>     je wilt werken.
+> 2.  Open het bestand `report_generator.Rproj` en vervolgens het script
+>     `main.R`. Voer de code in `main.R` eerst uit met de opgegeven
+>     configuratie. Deze genereert op basis van nepdata een rapportage
+>     en resultatentabel. Op deze manier kun je toetsen of het script
+>     werkt. Doe hierna pas aanpassingen aan de Excel configuratie.
+> 3.  In de map `config` staat de standaard configuratie genaamd
+>     `configuratie.xlsx`. Open dit bestand.
+> 4.  Vul op het tabblad `rapportages` in welke rapportages (=
+>     figurenboeken) je wil aanmaken.
 > 5.  Vul op het tabblad `data` in welke databestand je gebruikt.
-> 6.  Vul op het tabblad `gebiedsniveaus` per rapportage in welke gebiedsniveaus moeten worden gebruikt.
-> 7.  Optionele aanpassing: Standaard gebruikt het script SPSS waarde labels in de output. Wil je deze in de output aanpassen dan vul je het  tabblad `labels` in. Voor het figurenboek is dit al ingevuld en hoeft dus niet aangepast te worden (tenzij je andere labels wilt gebruiken).
-> 8.  Haal uit het tabblad `slides` alle regels die indicatoren bevatten die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je maar een deel van OKO-vragen gesteld. Let bij het verwijderen op dat de nummering van de kolom `slide_id` nog klopt. Haal je alle figuren van een slide weg en daarmee de hele slide dan moet je de nummering in `slide_id` aanpassen.
-> 9.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn aanpasbaar via het tabblad `weergave`.
-> 10.  Open in de uitgepakte map het R Project file genaamd `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
-> 11.  Voer de code in main.R uit.
-> 12.  De figurenboeken worden opgeslagen in de map `output`.
+> 6.  Vul op het tabblad `gebiedsniveaus` per rapportage in welke
+>     gebiedsniveaus moeten worden gebruikt.
+> 7.  Optionele aanpassing: Standaard gebruikt het script SPSS waarde
+>     labels in de output. Wil je deze in de output aanpassen dan vul je
+>     het tabblad `labels` in. Voor het figurenboek is dit al ingevuld
+>     en hoeft dus niet aangepast te worden (tenzij je andere labels
+>     wilt gebruiken).
+> 8.  Haal uit het tabblad `slides` alle regels die indicatoren bevatten
+>     die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je
+>     maar een deel van OKO-vragen gesteld. Let bij het verwijderen op
+>     dat de nummering van de kolom `slide_id` nog klopt. Haal je alle
+>     figuren van een slide weg en daarmee de hele slide dan moet je de
+>     nummering in `slide_id` aanpassen.
+> 9.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn
+>     aanpasbaar via het tabblad `weergave`.
+> 10. Open in de uitgepakte map het R Project file genaamd
+>     `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het
+>     hoofdscript `main.R`
+> 11. Voer de code in main.R uit.
+> 12. De figurenboeken worden opgeslagen in de map `output`.
 
 ### Tabbladen configuratie
 
 | Tabblad | Doel |
-|-------|------|
+|------------------------------------|------------------------------------|
 | `rapportages` | Welke rapportages te maken |
 | `data` | Welke databestanden te laden (data moet in data/ staan) |
 | `gebiedsniveaus` | Geografische niveaus (gemeente, provincie, land) |
@@ -36,17 +72,17 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 ### Kolommen configuratie
 
 | Tabblad | Kolom | Doel |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | `rapportages` | `rapportage_id` | Unieke naam voor een rapportage en sleutel voor koppeling met gebiedsniveaus |
 | `rapportages` | `bestandsnaam_rapportage` | Bestandsnaam voor de rapportage (wordt opgeslagen in map output/) |
 | `rapportages` | `bestandsnaam_template` | Bestandsnaam voor het PowerPoint template (wordt opgehaald uit map templates/) |
-| `rapportages` | `tabblad_id` | Naam en sleutel van het tabblad waar de configuratie voor de slides in staat. Verschillende rapportages mogen dezelfde slideconfiguratie gebruiken. Je kunt ook verschillende slideconfiguraties toevoegen en gebruiken per rapportage.  |
+| `rapportages` | `tabblad_id` | Naam en sleutel van het tabblad waar de configuratie voor de slides in staat. Verschillende rapportages mogen dezelfde slideconfiguratie gebruiken. Je kunt ook verschillende slideconfiguraties toevoegen en gebruiken per rapportage. |
 | `data` | `data_id` | Unieke naam voor een databestand en sleutel voor koppeling met slideconfiguratie |
 | `data` | `bestandsnaam_data` | Bestandsnaam voor het databestand (wordt opgehaald uit map data/). Alleen `.sav` bestanden worden ondersteund |
 | `data` | `tijd_variabele` | Naam van de variabele met de tijdsaanduiding (meestal Onderzoeksjaar) |
 | `gebiedsniveaus` | `rapportage_id` | Unieke naam voor een rapportage en sleutel voor koppeling met rapportages |
 | `gebiedsniveaus` | `data_id` | Unieke naam voor een databestand en sleutel voor koppeling met data |
-| `gebiedsniveaus` | `gebiedsniveau_id` | Unieke naam voor een gebiedsniveau en sleutel voor koppeling met slideconfiguratie|
+| `gebiedsniveaus` | `gebiedsniveau_id` | Unieke naam voor een gebiedsniveau en sleutel voor koppeling met slideconfiguratie |
 | `gebiedsniveaus` | `gebied_variabele` | Naam van de variabele van een gebiedsniveau |
 | `gebiedsniveaus` | `gebied_waarde` | Waarde van een gebied (moet overeenkomen met de waarde in de data) |
 | `gebiedsniveaus` | `gebied_naam` | Naam van het gebied (wordt gebruikt in figuren i.p.v. waarde_labels) |
@@ -59,7 +95,7 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 | `slides` | `omschrijving` | Kolom die bij een grafiek de grafiektitel bevat, bij type tekst de platte tekst, bij overige tekst types de tekst inclusief placeholder die met regex kunnen worden vervangen door percentages |
 | `slides` | `type` | Type content dat moet worden gegenereerd (aanvullen met geldige typen zodra deze af zijn) |
 | `slides` | `variabele` | Naam van de variabele waarvoor cijfers moeten worden berekend |
-| `slides` | `waarde` | Waarde die moet worden getoond in een figuur of tekst|
+| `slides` | `waarde` | Waarde die moet worden getoond in een figuur of tekst |
 | `slides` | `uitsplitsing_variabele` | Uitsplitsing waarvoor cijfers moeten worden berekend en getoond |
 | `slides` | `data_id` | Sleutel die refereert aan de data die moet worden gebruikt voor deze regel |
 | `slides` | `gebiedsniveau_id` | Sleutel die refereert aan het gebiedsniveau waarvoor cijfers moeten worden berekend |
@@ -74,44 +110,46 @@ Tool om met behulp van officer package PowerPoint in bulk rapportages te generer
 | `weergave` | `grafiek_richting` | Richting/ligging van een grafiek (standaard verticaal, vul "horizontaal" in voor horizontale grafiek) |
 | `weergave` | `legenda_positie` | Positie van legenda (opties aanvullen, "n" = geen legenda) |
 
-
 ### Meerdere waarden per regel
 
-In de kolommen `variabele`, `waarde`, `data_id`, `gebiedsniveau_id` en `tijd_waarde` van
-het slideconfiguratie-tabblad kun je meerdere waarden in één cel zetten, gescheiden door
-een puntkomma (`;`). Spaties voor en na de puntkomma worden genegeerd, dus `A; B` is
-hetzelfde als `A;B`.
+In de kolommen `variabele`, `waarde`, `data_id`, `gebiedsniveau_id` en
+`tijd_waarde` van het slideconfiguratie-tabblad kun je meerdere waarden
+in één cel zetten, gescheiden door een puntkomma (`;`). Spaties voor en
+na de puntkomma worden genegeerd, dus `A; B` is hetzelfde als `A;B`.
 
-Bij het laden wordt elke regel uitgewerkt tot één regel per combinatie van waarden.
-`variabele` en `waarde` moeten dan evenveel waarden bevatten: de eerste variabele hoort
-bij de eerste waarde, de tweede bij de tweede, enzovoort. Een afwijking wordt gemeld
-tijdens de validatie, samen met de overige configuratiefouten.
+Bij het laden wordt elke regel uitgewerkt tot één regel per combinatie
+van waarden. `variabele` en `waarde` moeten dan evenveel waarden
+bevatten: de eerste variabele hoort bij de eerste waarde, de tweede bij
+de tweede, enzovoort. Een afwijking wordt gemeld tijdens de validatie,
+samen met de overige configuratiefouten.
 
-Voorbeeld: één regel met `variabele` = `LBAGK3S20; LBAGK3S27` en `waarde` = `1; 1`
-levert twee slide-rijen op, één per variabele.
+Voorbeeld: één regel met `variabele` = `LBAGK3S20; LBAGK3S27` en
+`waarde` = `1; 1` levert twee slide-rijen op, één per variabele.
 
-Rijen zonder waarden (zoals een titelpagina of inhoudsopgave) blijven één regel en
-kregen `NA` in deze kolommen.
+Rijen zonder waarden (zoals een titelpagina of inhoudsopgave) blijven
+één regel en kregen `NA` in deze kolommen.
 
 ### Weegtypes
 
-De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt hoe gewogen wordt:
+De kolom `weging_type` in het tabblad met de slideconfiguratie bepaalt
+hoe gewogen wordt:
 
 | `weging_type` | Betekenis |
-|---|---|
+|------------------------------------|------------------------------------|
 | `gebied` | Gebruik `weegfactor_gebied` uit `gebiedsniveaus` |
 | `indicator` | Gebruik `weegfactor_indicator` zoals opgegeven in de slides-sheet |
 | `ongewogen` | Geen weging |
 
 ### Kolommen resultatentabel
 
-variabele, waarde, waarde_label, gebied_variabele, gebied_waarde, gebied_waarde_label,
-uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted
+variabele, waarde, waarde_label, gebied_variabele, gebied_waarde,
+gebied_waarde_label, uitsplitsing_variabele, uitsplitsing_waarde,
+uitsplitsing_waarde_label, n, n_weighted
 
 ### Conventies
 
 | Laag | Taal | Voorbeeld |
-|------|------|-----------|
+|------------------------|------------------------|------------------------|
 | Configuratie (tabbladen, kolommen) | Nederlands | `rapportages`, `weegfactor_gebied`, `slides_tabblad` |
 | Variabelen in data / placeholders | Zoals in de bron | `GENDER`, `Onderzoeksjaar` |
 | R-code (functienamen, variabelen) | Engels (snake_case) | `compute_counts()`, `weight_variable` |
@@ -119,7 +157,7 @@ uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_wei
 
 ### Bestandsstructuur
 
-```
+```         
 project/
 ├── config/
 │   └── config.xlsx
