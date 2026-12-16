@@ -16,7 +16,8 @@ REQUIRED_TABLES <- list(
                      "gebied_naam", "weegfactor_gebied"),
   labels = c("variabele", "waarde", "label"),
   weergave = c("tabblad_id", "slide_id", "placeholder_id", "limiet_y_as",
-               "grafiek_richting", "legenda_positie", "grafiek_sortering")
+               "grafiek_richting", "legenda_positie", "grafiek_sortering",
+               "grafiek_tick_label")
 )
 
 REQUIRED_SLIDE_CONFIG_COLUMNS <- c("slide_id", "slide_indeling", "placeholder_id", "omschrijving", "type",
@@ -34,6 +35,7 @@ WEERGAVE_DEFAULTS <- list(
   limiet_y_as = 1,
   grafiek_richting = "verticaal",
   legenda_positie = "t",
-  grafiek_sortering = "waarde"
+  grafiek_sortering = "waarde",
+  grafiek_tick_label = "nextTo"
 )
 
