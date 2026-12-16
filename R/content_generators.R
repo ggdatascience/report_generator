@@ -47,11 +47,17 @@ build_ms_barchart <- function(
     # sorteren op de som onderscheidt niets. Met uitsplitsing is de x-as-volgorde
     # gedeeld over alle groepen; "laag naar hoog" betekent dan dat de categorie
     # met de laagste hoogste staaf vooraan staat. Onderdrukte waarden (NA) sturen
-    # de sortering niet: alleen niet-onderdrukte cellen tellen mee.
+    # de sortering niet: alleen niet-onderdrukte cellen tellen mee. Zijn alle
+    # cellen van een categorie onderdrukt (pct allemaal NA), dan krijgt die
+    # categorie -Inf als sorteersleutel: geen waarschuwing van max() en een
+    # deterministische plek in de volgorde.
     richting <- if (sort_x == "aflopend") dplyr::desc else identity
     x_order <- data |>
       dplyr::group_by(waarde_label) |>
-      dplyr::summarise(sleutel = max(pct, na.rm = TRUE), .groups = "drop") |>
+      dplyr::summarise(
+        sleutel = if (all(is.na(pct))) -Inf else max(pct, na.rm = TRUE),
+        .groups = "drop"
+      ) |>
       dplyr::arrange(richting(sleutel)) |>
       dplyr::pull(waarde_label)
   }

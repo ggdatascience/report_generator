@@ -102,7 +102,7 @@ genereren. Deze repo is een rewrite van
 | `weergave` | `placeholder_id` | Sleutel die refereert aan de naam van de placeholder van een grafiek |
 | `weergave` | `limiet_y_as` | Getal tussen 0 en 1 die de hoogte van de y-as aangeeft (1: as loopt tot 100%) |
 | `weergave` | `grafiek_richting` | Richting/ligging van een grafiek (standaard verticaal, vul "horizontaal" in voor horizontale grafiek) |
-| `weergave` | `legenda_positie` | Positie van legenda: mschart-positiecodes, bijvoorbeeld "t" (boven, standaard) of "n" (geen legenda) |
+| `weergave` | `legenda_positie` | Positie van legenda: "t" (boven, standaard), "b" (onder), "l" (links), "r" (rechts) of leeg (geen legenda) |
 | `weergave` | `grafiek_sortering` | Sortering van de x-as van een staafgrafiek: "waarde" = volgorde van voorkomen in de data (standaard), "aflopend" = hoogste totalen procent eerst, "oplopend" = laagste totalen procent eerst (bij een horizontale grafiek wordt de volgorde bij elke sorteervolgorde omgedraaid, zodat de visuele volgorde van boven naar onder overeenkomt met de gekozen sortering) |
 | `weergave` | `grafiek_tick_label` | Positie van tick labels op de x-as van een staafgrafiek: "nextTo" (standaard), "none" (verbergen), "low" of "high" |
 

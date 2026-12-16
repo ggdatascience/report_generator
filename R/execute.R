@@ -20,7 +20,8 @@ run_report_pipeline <- function(
   slide_config_errors <- validate_slide_configs(slide_configs)
 
   combined_config_errors <- dplyr::bind_rows(
-    config_errors, slide_config_errors, config$slide_config_errors
+    config_errors, slide_config_errors, config$slide_config_errors,
+    validate_weergave(config$weergave)
   )
 
   assert_valid(combined_config_errors, "Configuratie")

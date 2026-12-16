@@ -27,7 +27,8 @@ capture_errors <- function(config_path) {
   config_fouten <- bind_rows(
     validate_config(config),
     validate_slide_configs(get_slide_configs(config)),
-    config$slide_config_errors
+    config$slide_config_errors,
+    validate_weergave(config$weergave)
   )
 
   data_fouten <- validate_data_files(config, get_required_variables(config), DATA_DIR)

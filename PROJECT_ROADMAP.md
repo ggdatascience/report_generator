@@ -49,8 +49,10 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 
 ## Phase 2: Finalize Config Schema & Validation
 
-- [ ] Define type column values (e.g., barchart, datum, tekst) and add to constants.R
-- [ ] Define legenda_positie allowed values and add to constants.R
+- [x] Define type column values (e.g., barchart, datum, tekst) and add to constants.R
+      (`TYPE_WAARDEN`)
+- [x] Define legenda_positie allowed values and add to constants.R
+      (`LEGENDA_POSITIES`, "" = geen legenda)
 - [ ] Type enforcement van alle kolommen op één plek als validatie: expliciet schema per
       tabblad/kolom ( naast REQUIRED_TABLES), centralized coercie in load_config()/validatiefase.
       Voorkomt readxl-type-inferentie-fallen (volledig lege kolom -> logisch NA, zoals bij
@@ -58,7 +60,10 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       hieronder staande enum-checks.
 - [ ] Implement validate_config() fully:
   - [x] Required columns per sheet (via REQUIRED_TABLES)
-  - [ ] Enum checks: weging_type in WEGING_TYPES, grafiek_richting in GRAFIEK_RICHTINGEN
+  - [x] Enum checks: weging_type in WEGING_TYPES, grafiek_richting in GRAFIEK_RICHTINGEN
+        (via `check_enum()` in validate.R; `ENUM_SLIDE_CONFIG`/`ENUM_WEERGAVE` in constants.R;
+        gedraaid op slide-configs in `validate_slide_configs()` en op weergave via
+        `validate_weergave()`, beide in de pipeline gewired)
   - [ ] Cross-references:
     - rapportages.tabblad_id -> exists as sheet in config (nu afgehandeld in unnest_slide_configs: abort bij ontbrekend tabblad)
     - slides.data_id -> exists in data sheet
@@ -189,6 +194,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       Replaced by `get_slide_config_by_tab(config, tabblad_id)`; `get_weergave`,
       `get_slide_names`, and `get_content_data` removed.
 - [ ] No unit tests; test/ only has error-case xlsx configs
+- [x] ~~`tibble` en `writexl` ontbraken in REQUIRED_PACKAGES terwijl ze via `::` gebruikt
+      worden~~ (config.R, data.R, execute.R). Toegevoegd aan REQUIRED_PACKAGES.
 - [x] ~~Stray `??mschart::mschart_theme` token aan het einde van layout.R~~ Verwijderd.
 - [x] Oude test-artefacten opgeruimd: `data/data.sav`, `data/data2.sav` en
       `data/percentages.xlsx` verwijderd; `output/` en Excel lock bestanden (`~$*`)
@@ -202,4 +209,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       switcht op `staafgrafiek`, `datum` en `inhoudsopgave`~~ Niet van toepassing op de actuele
       config: `type` gebruikt `staafgrafiek`, `inhoudsopgave` en `slide`; `slide`-rijen worden
       overgeslagen in `build_report()` (ppt_builder.R) voordat `generate_content()` draait.
+- [x] ~~`build_ms_barchart` gaf `max()`-waarschuwingen wanneer alle cellen van een
+      categorie onderdrukt zijn~~ Opgelost: een volledig onderdrukte categorie krijgt
+      `-Inf` als sorteersleutel (`all(is.na(pct))`-check in content_generators.R), dus
+      geen waarschuwing en een deterministische plek in de volgorde.
 - [ ] `build_ms_barchart` hardcodes `pct` column and `0%` format — won't work for non-percentage charts

@@ -243,7 +243,32 @@ validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SL
     problems <- dplyr::bind_rows(problems, missing_tijd)
   }
 
+  # Enum-controles op de slide-configs: geldige type- en weging_type-waarden.
+  enum_fouten <- purrr::imap_dfr(slide_configs, \(slides, tabblad_id) {
+    purrr::imap_dfr(ENUM_SLIDE_CONFIG, \(geldig, kolom) {
+      check_enum(slides, kolom, geldig, tabblad = tabblad_id, context = "slide-config")
+    })
+  })
+
+  if (nrow(enum_fouten) > 0) {
+    problems <- dplyr::bind_rows(problems, enum_fouten)
+  }
+
   problems
+
+}
+
+# Enum-controles op het weergave-tabblad: grafiek_richting, legenda_positie,
+# grafiek_sortering. Geeft een tibble in validate-config-formaat terug.
+validate_weergave <- function(weergave) {
+
+  if (is.null(weergave) || nrow(weergave) == 0) {
+    return(tibble::tibble())
+  }
+
+  purrr::imap_dfr(ENUM_WEERGAVE, \(geldig, kolom) {
+    check_enum(weergave, kolom, geldig, tabblad = "weergave", context = "weergave")
+  })
 
 }
 

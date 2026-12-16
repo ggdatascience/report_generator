@@ -1,5 +1,5 @@
 # Packages die geinstalleerd moeten zijn om het script uit te kunnen voeren
-REQUIRED_PACKAGES <- c("cli", "dplyr", "haven", "knitr", "labelled", "mschart", "officer", "purrr", "rlang", "readxl", "tidyr")
+REQUIRED_PACKAGES <- c("cli", "dplyr", "haven", "knitr", "labelled", "mschart", "officer", "purrr", "rlang", "readxl", "tibble", "tidyr", "writexl")
 
 # Pad-constanten
 TEMPLATES_DIR <- "templates"
@@ -29,6 +29,21 @@ REQUIRED_SLIDE_CONFIG_COLUMNS <- c("slide_id", "slide_indeling", "placeholder_id
 WEGING_TYPES <- c("gebied", "indicator", "ongewogen")
 GRAFIEK_RICHTINGEN <- c("verticaal", "horizontaal")
 GRAFIEK_SORTERINGEN <- c("waarde", "oplopend", "aflopend")
+TYPE_WAARDEN <- c("staafgrafiek", "inhoudsopgave", "datum", "slide")
+# "" betekent: geen legenda
+LEGENDA_POSITIES <- c("l", "t", "r", "b", "")
+
+# Enum-kolommen per tabblad: kolom -> geldige waarden.
+ENUM_SLIDE_CONFIG <- list(
+  type = TYPE_WAARDEN,
+  weging_type = WEGING_TYPES
+)
+
+ENUM_WEERGAVE <- list(
+  grafiek_richting = GRAFIEK_RICHTINGEN,
+  legenda_positie = LEGENDA_POSITIES,
+  grafiek_sortering = GRAFIEK_SORTERINGEN
+)
 
 # Standaardwaarden voor weergave-instellingen (fallback bij ontbrekende rij)
 WEERGAVE_DEFAULTS <- list(
