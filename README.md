@@ -76,7 +76,7 @@ install.packages(c("cli", "dplyr", "haven", "knitr", "labelled", "mschart",
 | `slides` | `slide_id` | Naam van slide en sleutel die samen met placeholder_id refereert aan figuur of type content |
 | `slides` | `placeholder_id` | Naam van placeholder en sleutel die samen met slide_id refereert aan figuur of type content |
 | `slides` | `omschrijving` | Bij een grafiek (`staafgrafiek`) de grafiektitel; bij `inhoudsopgave` de platte tekst die op de slide geplaatst wordt |
-| `slides` | `type` | Type content dat moet worden gegenereerd. Geldige waarden: `staafgrafiek` (staafgrafiek), `inhoudsopgave` (tekst uit `omschrijving`; momenteel nog niet geïmplementeerd), `datum` (de datum van generatie, bijv. "16 december 2026") en `slide` (titel- of datumslide; deze rij wordt overgeslagen bij het bouwen) |
+| `slides` | `type` | Type content dat moet worden gegenereerd. Geldige waarden: `staafgrafiek` (staafgrafiek), `inhoudsopgave` (tekst uit `omschrijving`; momenteel nog niet geïmplementeerd), `datum` (de datum van 'vandaag', bijv. "16 december 2026") en `slide` (titel- of datumslide; deze rij wordt overgeslagen bij het bouwen) |
 | `slides` | `variabele` | Naam van de variabele waarvoor cijfers moeten worden berekend |
 | `slides` | `waarde` | Waarde die moet worden getoond in een figuur of tekst |
 | `slides` | `uitsplitsing_variabele` | Uitsplitsing waarvoor cijfers moeten worden berekend en getoond |
