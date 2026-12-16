@@ -141,11 +141,23 @@ hoe gewogen wordt:
 | `indicator` | Gebruik `weegfactor_indicator` zoals opgegeven in de slides-sheet |
 | `ongewogen` | Geen weging |
 
+### Minimale aantallen
+
+Twee drempels in `main.R` bepalen of een percentage getoond mag worden:
+`MIN_CELL_N` (minimum aantal respondenten in een cel) en
+`MIN_SUBGROUP_N` (minimum omvang van de subgroep waarbinnen het percentage
+berekend wordt). Voor elke cel wordt `show_pct` berekend: `TRUE` als zowel
+de cel zelf (`n >= MIN_CELL_N`) als de subgroep (`n_total >= MIN_SUBGROUP_N`)
+aan de drempels voldoet. Cellen die niet voldoen verschijnen niet in de
+rapportages (grafieken); in de resultatentabel blijven alle rijen staan,
+met de `show_pct`-kolom als filter.
+
 ### Kolommen resultatentabel
 
-variabele, waarde, waarde_label, gebied_variabele, gebied_waarde,
-gebied_waarde_label, uitsplitsing_variabele, uitsplitsing_waarde,
-uitsplitsing_waarde_label, n, n_weighted
+variabele, variabele_label, waarde, waarde_label, gebied_variabele,
+gebiedsniveau_id, gebied_waarde, gebied_waarde_label,
+uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label,
+n, n_weighted, n_total, pct, pct_weighted, show_pct
 
 ### Conventies
 

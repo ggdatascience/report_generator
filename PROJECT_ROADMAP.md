@@ -88,6 +88,9 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
   - [x] Group by variabele + uitsplitsing_variabele + gebied_variabele
   - [x] Add labels from labelled doubles (haven::labels)
 - [x] Implement compute_all_percentages(counts) -> pct, pct_weighted, show_pct (MIN_CELL_N / MIN_SUBGROUP_N)
+- [x] show_pct doorgezet naar de grafiek-data: `get_placeholder_data()` filtert
+      `show_pct == FALSE` (en `NA`) weg, zodat te kleine cellen niet in rapportages verschijnen.
+      De resultatentabel bewaart alle rijen inclusief de `show_pct`-kolom
 - [x] Handle uitsplitsing_variabele: group_var in compute_counts -> one row per level
 - [x] Handle tijd_waarde: filter on tijd_variabele (in compute_all_counts)
 - [x] Handle gebiedsniveau: group_var (not filter) -> counts per geographic level
@@ -117,7 +120,9 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] ppt_builder.R: build_report, save_report, build_all_reports (replaces create_report/create_reports)
 - [x] Wire report building: template from config (bestandsnaam_template), output from bestandsnaam_rapportage
 - [ ] Respect weergave settings: limiet_y_as, grafiek_richting, legenda_positie
-- [ ] Handle NA/missing: show n.v.t. or blank
+- [ ] Handle NA/missing: show n.v.t. or blank (deels afgedekt: `get_placeholder_data()`
+      filtert `show_pct == FALSE` weg; een lege grafiek als een hele grafiek onder
+      de drempel valt toont nog niets)
 - [ ] Test with minimal 2-slide template
 
 ## Phase 5: Wire Up the Pipeline
