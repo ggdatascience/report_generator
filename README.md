@@ -8,6 +8,7 @@ genereren. Deze repo is een rewrite van
 > - Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
 > - Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
 
+> [!TIP]
 > 💡 **Loop je tegen problemen aan?** Open dan een issue: [GitHub Issues](https://github.com/ggdatascience/report_generator/issues)
 
 ## Handleiding
