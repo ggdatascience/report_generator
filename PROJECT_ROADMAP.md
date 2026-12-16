@@ -29,6 +29,9 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] Rijen zonder waarden blijven één regel met NA's (titel- en inhoudsopgaven)
 - [x] `check_split_lengths()` meldt afwijkende lengtes van `variabele` vs `waarde` als fouten-tibble
       i.p.v. een abort; meegenomen in `assert_valid()` samen met de overige configuratiefouten
+- [x] Eén variabele met meerdere waarden is toegestaan ("alle categorieën van deze variabele");
+      `unnest_slide_configs()` tilt de variabele af over de waarden. Meerdere variabelen met één
+      waarde blijft een fout
 - [x] `load_config()` stelt `config$slide_configs` (named list per tabblad_id) en
       `config$slide_config_errors` beschikbaar; sheetnamen komen uit `rapportages$tabblad_id`
       (niet gehardcoded), met een abort als een tabblad_id niet in het workbook voorkomt
@@ -51,6 +54,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
     - rapportages.tabblad_id -> exists as sheet in config (nu afgehandeld in unnest_slide_configs: abort bij ontbrekend tabblad)
     - slides.data_id -> exists in data sheet
     - slides.(data_id, gebiedsniveau_id) -> exists in distinct(gebiedsniveaus) (use anti_join)
+    - slides.tijd_waarde -> niet-NA voor berekeningsrijen (validate_slide_configs() in config.R;
+      anders wordt er niet op jaar gefilterd in compute_all_counts())
     - weergave.tabblad_id -> exists in slide_configs (let op: momenteel "slides Zandwijk" in weergave
       tegen "slides" in rapportages — deze sleutels komen niet overeen, dus weergave instelt worden
       niet gevonden en de standaardwaarden gebruikt)

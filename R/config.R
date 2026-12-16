@@ -160,6 +160,10 @@ split_count_row <- function(...) {
 }
 
 # Vergelijkt per bronrij het aantal elementen na splitzen van variabele en waarde.
+# Toegestaan: evenveel variabelen als waarden (paarsgewijs), of één variabele met
+# meerdere waarden. Dat laatste betekent "alle categorieën van deze variabele" en
+# wordt door unnest() automatisch afgetild. Meerdere variabelen met één waarde blijft
+# een fout, omdat dat meestal een vergeten waarde aangeeft.
 # Geeft een tibble met afwijkingen terug (validate-config-formaat), of een lege tibble.
 check_split_lengths <- function(slides) {
 
@@ -171,7 +175,7 @@ check_split_lengths <- function(slides) {
       n_variabele = if (tekst[["variabele"]]) purrr::map_int(variabele, split_count) else rep(1L, dplyr::n()),
       n_waarde = if (tekst[["waarde"]]) purrr::map_int(waarde, split_count) else rep(1L, dplyr::n())
     ) |>
-    dplyr::filter(n_variabele != n_waarde)
+    dplyr::filter(!(n_variabele == n_waarde | n_variabele == 1L))
 
   if (nrow(lengths) == 0) {
     return(tibble::tibble(
@@ -203,7 +207,7 @@ split_count <- function(x) {
 
 validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SLIDE_CONFIG_COLUMNS) {
 
-  purrr::map_dfr(names(slide_configs), \(tabblad_id) {
+  problems <- purrr::map_dfr(names(slide_configs), \(tabblad_id) {
     missing <- find_missing_elements(required_columns, names(slide_configs[[tabblad_id]]))
     if (is.null(missing)) {
       return(NULL)
@@ -214,6 +218,28 @@ validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SL
       ontbrekende_kolom = missing
     )
   })
+
+  # Berekeningsrijen (met variabele) moeten een tijd_waarde hebben, anders
+  # wordt er niet op jaar gefilterd bij het berekenen van cijfers.
+  missing_tijd <- purrr::imap_dfr(slide_configs, \(slides, tabblad_id) {
+    if (!"tijd_waarde" %in% names(slides)) {
+      return(NULL)
+    }
+    slides |>
+      dplyr::filter(!is.na(variabele), variabele != "", is.na(tijd_waarde)) |>
+      dplyr::transmute(
+        slide_id,
+        placeholder_id,
+        variabele,
+        probleem = "tijd_waarde ontbreekt"
+      )
+  })
+
+  if (nrow(missing_tijd) > 0) {
+    problems <- dplyr::bind_rows(problems, missing_tijd)
+  }
+
+  problems
 
 }
 

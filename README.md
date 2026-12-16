@@ -115,8 +115,17 @@ na de puntkomma worden genegeerd, dus `A; B` is hetzelfde als `A;B`.
 Bij het laden wordt elke regel uitgewerkt tot één regel per combinatie
 van waarden. `variabele` en `waarde` moeten dan evenveel waarden
 bevatten: de eerste variabele hoort bij de eerste waarde, de tweede bij
-de tweede, enzovoort. Een afwijking wordt gemeld tijdens de validatie,
-samen met de overige configuratiefouten.
+de tweede, enzovoort.
+
+Heeft `variabele` één waarde en `waarde` meerdere, dan geldt die ene
+variabele voor elke waarde. Handig voor een variabele met meerdere
+antwoordcategorieën: `variabele` = `LOAGK316` met `waarde` =
+`1; 2; 3; 4; 5; 6` levert zes slide-rijen op, één per categorie.
+Omgekeerd (meerdere variabelen met één waarde) is een fout, omdat dat
+meestal een vergeten waarde aangeeft.
+
+Een afwijking wordt gemeld tijdens de validatie, samen met de overige
+configuratiefouten.
 
 Voorbeeld: één regel met `variabele` = `LBAGK3S20; LBAGK3S27` en
 `waarde` = `1; 1` levert twee slide-rijen op, één per variabele.
