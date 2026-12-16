@@ -12,7 +12,7 @@ genereren. Deze repo is een rewrite van
     SPPS-syntaxen over je databestand hebt gerund.
 -   Dubbelcheck altijd je output (eventueel steekproefsgewijs) met
     bijvoorbeeld SPSS output.
--   Loop je tegen problemen aan. Open dan op deze pagina een issue:
+-   Loop je tegen problemen aan? Open dan op deze pagina een issue:
     [GitHub
     Issues](https://github.com/ggdatascience/report_generator/issues)
 
