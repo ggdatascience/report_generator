@@ -9,6 +9,10 @@ file silently shadows a same-named function from an earlier one.
 Input from a file with Dutch columns keeps them in Dutch. Error messages and comments in Dutch.
 Functions, function arguments, and defined objects/variables in English.
 
+## Git
+
+Commit messages are written in Dutch.
+
 ## Editing files
 
 The `.xlsx` config files under `config/` and `test/` are edited by the user, not by

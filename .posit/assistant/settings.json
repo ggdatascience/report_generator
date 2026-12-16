@@ -10,7 +10,10 @@
     "bash": {
       "cd *": "allow",
       "git log *": "allow",
-      "head *": "allow"
+      "head *": "allow",
+      "git -C /c/Projects/report_generator log *": "allow",
+      "echo *": "allow",
+      "git -C /c/Projects/report_generator status *": "allow"
     }
   }
 }

@@ -1,5 +1,5 @@
 # Packages die geinstalleerd moeten zijn om het script uit te kunnen voeren
-REQUIRED_PACKAGES <- c("cli", "dplyr", "ggplot2", "haven", "knitr", "labelled", "mschart", "officer", "purrr", "rlang", "readxl", "tidyr")
+REQUIRED_PACKAGES <- c("cli", "dplyr", "haven", "knitr", "labelled", "mschart", "officer", "purrr", "rlang", "readxl", "tidyr")
 
 # Pad-constanten
 TEMPLATES_DIR <- "templates"

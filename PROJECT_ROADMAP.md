@@ -61,9 +61,10 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
     - slides.(data_id, gebiedsniveau_id) -> exists in distinct(gebiedsniveaus) (use anti_join)
     - slides.tijd_waarde -> niet-NA voor berekeningsrijen (validate_slide_configs() in config.R;
       anders wordt er niet op jaar gefilterd in compute_all_counts())
-    - weergave.tabblad_id -> exists in slide_configs (let op: momenteel "slides Zandwijk" in weergave
-      tegen "slides" in rapportages — deze sleutels komen niet overeen, dus weergave instelt worden
-      niet gevonden en de standaardwaarden gebruikt)
+    - weergave.tabblad_id -> exists in slide_configs (in de actuele config "configuratie OKO
+      figurenboek 2026.xlsx" komen de sleutels overeen: alle 53 weergave-rijen gebruiken
+      tabblad_id "slides", zoals in rapportages; alle 53 matchen op (slide_id, placeholder_id).
+      De eerdere mismatch ("slides Zandwijk") betrof een ouder workbook)
   - [ ] Uniqueness: rapportage_id, data_id, (slide_id, placeholder_id) per tabblad
 - [x] Validation returns list of errors (not stop() per error) -> user sees all at once (assert_valid)
 - [ ] Create reference config/config.xlsx that passes validation
@@ -104,9 +105,10 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       totalen procent; bij "aflopend" + horizontale richting omgedraaid zodat de hoogste bovenaan staan).
       Gewired naar weergave-kolom `grafiek_sortering`
       (REQUIRED_TABLES + WEERGAVE_DEFAULTS + GRAFIEK_SORTERING in constants.R; generate_content geeft
-      `element$grafiek_sortering` door). **Config-nodig:** kolom `grafiek_sortering` toevoegen aan het
+      `element$grafiek_sortering` door. **Config-nodig:** kolom `grafiek_sortering` toevoegen aan het
       weergave-tabblad in de config-workbooks (optioneel; ontbreekt de kolom niet in weergave zelf dan
-      gebruikt replace_na(WEERGAVE_DEFAULTS) "waarde")
+      gebruikt replace_na(WEERGAVE_DEFAULTS) "waarde"). In "configuratie OKO figurenboek 2026.xlsx"
+      is de kolom aanwezig.
 - [x] ppt_builder.R: build_report, save_report, build_all_reports (replaces create_report/create_reports)
 - [x] Wire report building: template from config (bestandsnaam_template), output from bestandsnaam_rapportage
 - [ ] Respect weergave settings: limiet_y_as, grafiek_richting, legenda_positie
@@ -158,7 +160,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 
 ## Known Issues
 
-- [ ] `ggplot2` in REQUIRED_PACKAGES but unused (charts are mschart)
+- [x] ~~`ggplot2` in REQUIRED_PACKAGES but unused (charts are mschart)~~ Verwijderd uit
+      REQUIRED_PACKAGES.
 - [x] ~~`create_reports` in constants.R disagreed with the ppt_builder.R version and called a
       `create_report` signature that no longer existed~~
       Fixed; the dead copy in `constants.R` has been removed.
@@ -171,7 +174,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       `get_slide_names`, and `get_content_data` removed.
 - [ ] No unit tests; test/ only has error-case xlsx configs
 - [x] ~~Stray `??mschart::mschart_theme` token aan het einde van layout.R~~ Verwijderd.
-- [ ] `type`-waarden in de config zijn `slide`, `text` en `barchart`, maar `generate_content()`
-      switcht op `staafgrafiek`, `datum` en `inhoudsopgave`. Geen van de config-typen wordt
-      herkend; elke placeholder geeft een "Onbekend type"-fout.
+- [x] ~~`type`-waarden in de config zijn `slide`, `text` en `barchart`, maar `generate_content()`
+      switcht op `staafgrafiek`, `datum` en `inhoudsopgave`~~ Niet van toepassing op de actuele
+      config: `type` gebruikt `staafgrafiek`, `inhoudsopgave` en `slide`; `slide`-rijen worden
+      overgeslagen in `build_report()` (ppt_builder.R) voordat `generate_content()` draait.
 - [ ] `build_ms_barchart` hardcodes `pct` column and `0%` format — won't work for non-percentage charts

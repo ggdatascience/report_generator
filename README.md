@@ -88,7 +88,7 @@ genereren. Deze repo is een rewrite van
 | `slides` | `slide_id` | Naam van slide en sleutel die samen met placeholder_id refereert aan figuur of type content |
 | `slides` | `placeholder_id` | Naam van placeholder en sleutel die samen met slide_id refereert aan figuur of type content |
 | `slides` | `omschrijving` | Kolom die bij een grafiek de grafiektitel bevat, bij type tekst de platte tekst, bij overige tekst types de tekst inclusief placeholder die met regex kunnen worden vervangen door percentages |
-| `slides` | `type` | Type content dat moet worden gegenereerd (aanvullen met geldige typen zodra deze af zijn) |
+| `slides` | `type` | Type content dat moet worden gegenereerd. Geldige waarden: `staafgrafiek` (staafgrafiek), `inhoudsopgave` (tekst uit `omschrijving`) en `slide` (titel- van datumslide; deze rij wordt overgeslagen bij het bouwen) |
 | `slides` | `variabele` | Naam van de variabele waarvoor cijfers moeten worden berekend |
 | `slides` | `waarde` | Waarde die moet worden getoond in een figuur of tekst |
 | `slides` | `uitsplitsing_variabele` | Uitsplitsing waarvoor cijfers moeten worden berekend en getoond |
@@ -103,7 +103,7 @@ genereren. Deze repo is een rewrite van
 | `weergave` | `placeholder_id` | Sleutel die refereert aan de naam van de placeholder van een grafiek |
 | `weergave` | `limiet_y_as` | Getal tussen 0 en 1 die de hoogte van de y-as aangeeft (1: as loopt tot 100%) |
 | `weergave` | `grafiek_richting` | Richting/ligging van een grafiek (standaard verticaal, vul "horizontaal" in voor horizontale grafiek) |
-| `weergave` | `legenda_positie` | Positie van legenda (opties aanvullen, "n" = geen legenda) |
+| `weergave` | `legenda_positie` | Positie van legenda: mschart-positiecodes, bijvoorbeeld "t" (boven, standaard) of "n" (geen legenda) |
 | `weergave` | `grafiek_sortering` | Sortering van de x-as van een staafgrafiek: "waarde" = volgorde van voorkomen in de data (standaard), "aflopend" = hoogste totalen procent eerst, "oplopend" = laagste totalen procent eerst (bij horizontale grafiek wordt bij "aflopend" de volgorde omgedraaid zodat de hoogste waarden bovenaan staan) |
 | `weergave` | `grafiek_tick_label` | Positie van tick labels op de x-as van een staafgrafiek: "nextTo" (standaard), "none" (verbergen), "low" of "high" |
 
