@@ -62,7 +62,7 @@ compute_all_counts <- function(data_list, computation_plan, labels_config = NULL
       variabele_label <- labelled::var_label(data[[variabele]])
       
       compute_counts(data, group_vars, weegfactor_variabele) |>
-        format_counts(variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config)
+        format_counts(variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config, tijd_waarde)
       
     }
   ) |>
@@ -72,7 +72,7 @@ compute_all_counts <- function(data_list, computation_plan, labels_config = NULL
 
 
 
-format_counts <- function(counts, variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config = NULL) {
+format_counts <- function(counts, variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config = NULL, tijd_waarde = NA_real_) {
   
   has_uitsplitsing <- !is.na(uitsplitsing_variabele)
   
@@ -89,6 +89,7 @@ format_counts <- function(counts, variabele, variabele_label, uitsplitsing_varia
       gebied_variabele = gebied_variabele,
       gebiedsniveau_id = gebiedsniveau_id,
       uitsplitsing_variabele = uitsplitsing_variabele,
+      tijd_waarde = tijd_waarde,
     ) |>
     dplyr::rename(!!!rename_map) |>
     dplyr::mutate(
@@ -102,7 +103,7 @@ format_counts <- function(counts, variabele, variabele_label, uitsplitsing_varia
     apply_config_labels(labels_config) |>
     dplyr::select(
       variabele, variabele_label, waarde, waarde_label, gebied_variabele, gebiedsniveau_id, gebied_waarde, gebied_waarde_label,
-      uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, n, n_weighted)
+      uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label, tijd_waarde, n, n_weighted)
   
 }
 

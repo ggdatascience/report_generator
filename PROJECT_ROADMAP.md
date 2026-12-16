@@ -16,7 +16,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
   (`ENUM_SLIDE_CONFIG`/`ENUM_WEERGAVE`) en foutenverzameling via `assert_valid()` geïmplementeerd.
 - **Fase 3 – Computation engine:** `create_computation_plan()`, `compute_all_counts()` (incl.
   tijd_waarde-, gebiedsniveau- en uitsplitsings-logica, labels uit labelled doubles met
-  config-overlay), `compute_all_percentages()` met `show_pct`-onderdrukking.
+  config-overlay), `compute_all_percentages()` met `show_pct`-onderdrukking. `tijd_waarde`
+  wordt als kolom meegenomen in de resultatentabel (NA wanneer geen jaar is ingesteld).
 - **Fase 4 (deels) – Template rendering:** mschart als chart-engine, `generate_content()`-dispatch,
   `build_ms_barchart` met configureerbare tick labels en sortering (`grafiek_sortering`),
   `build_all_reports()` in ppt_builder.R.
