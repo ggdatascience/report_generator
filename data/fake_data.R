@@ -35,7 +35,7 @@ multicategorie <- function(waarden, kansen, labels, label, p_missing = 0.01) {
 
 weegfactor <- function(label) {
   w <- runif(N, min = 0.2, max = 5)
-  labelled(w / sum(w) * N, label = label)
+  return(labelled(w / sum(w) * N, label = label))
 }
 
 # OKO 2026 ----------------------------------------------------------------
