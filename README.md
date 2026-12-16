@@ -105,6 +105,7 @@ genereren. Deze repo is een rewrite van
 | `weergave` | `grafiek_richting` | Richting/ligging van een grafiek (standaard verticaal, vul "horizontaal" in voor horizontale grafiek) |
 | `weergave` | `legenda_positie` | Positie van legenda (opties aanvullen, "n" = geen legenda) |
 | `weergave` | `grafiek_sortering` | Sortering van de x-as van een staafgrafiek: "waarde" = volgorde van voorkomen in de data (standaard), "aflopend" = hoogste totalen procent eerst, "oplopend" = laagste totalen procent eerst (bij horizontale grafiek wordt bij "aflopend" de volgorde omgedraaid zodat de hoogste waarden bovenaan staan) |
+| `weergave` | `grafiek_tick_label` | Positie van tick labels op de x-as van een staafgrafiek: "nextTo" (standaard), "none" (verbergen), "low" of "high" |
 
 ### Meerdere waarden per regel
 

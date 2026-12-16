@@ -96,7 +96,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] Chart engine switched from ggplot2 to mschart (native .pptx charts, not images)
 - [x] content.R: generate_content dispatches on type (staafgrafiek, datum, inhoudsopgave)
 - [x] content_generators.R: build_ms_barchart, get_current_date
-- [x] build_ms_barchart: x-axis tick labels shown only when >1 label on the x-axis (counted on waarde_label); "none" for a single label
+- [x] build_ms_barchart: tick label positie configureerbaar via weergave-kolom `grafiek_tick_label`
+      (standaard "nextTo"; opties: "nextTo", "none", "low", "high")
 - [x] layout.R: build_chart_theme, apply_chart_style (font, legend, axes, data labels)
 - [x] build_ms_barchart: x-as en legenda-volgorde via factor levels (mschart sorteert anders alfabetisch);
       `sort_x` parameter ("waarde" = volgorde van voorkomen, "aflopend"/"oplopend" = gesorteerd op
