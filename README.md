@@ -8,49 +8,38 @@ genereren. Deze repo is een rewrite van
 
 ### Uitgangspunten
 
--   Dit script gaat ervan uit dat je de landelijke indicator- en OKO
-    SPPS-syntaxen over je databestand hebt gerund.
--   Dubbelcheck altijd je output (eventueel steekproefsgewijs) met
-    bijvoorbeeld SPSS output.
--   Loop je tegen problemen aan? Open dan op deze pagina een issue:
-    [GitHub
-    Issues](https://github.com/ggdatascience/report_generator/issues)
+- Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
+- Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
+- Loop je tegen problemen aan? Open dan een issue: [GitHub Issues](https://github.com/ggdatascience/report_generator/issues)
+
+### Voorbereiding
+
+Zorg dat R en RStudio of Positron geïnstalleerd zijn. De vereiste
+packages staan in `REQUIRED_PACKAGES` in `R/constants.R`; het hoofdscript controleert
+aan het begin of ze geïnstalleerd zijn en geeft anders een installatie-instructie.
+Te installeren met bijvoorbeeld:
+
+```r
+install.packages(c("cli", "dplyr", "haven", "knitr", "labelled", "mschart",
+                   "officer", "purrr", "rlang", "readxl", "tibble", "tidyr", "writexl"))
+```
 
 ### Stappenplan voor OKO figurenboek
 
-> 1.  Klik rechtsboven op de pagina op de groene knop met de tekst
->     `<> Code`. Kies dan onderaan in het drop down-menu de optie
->     `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit
->     je wilt werken.
-> 2.  Open het bestand `report_generator.Rproj` en vervolgens het script
->     `main.R`.
-> 3.  In de map `config` staat de configuratie
->     `configuratie OKO figurenboek 2026.xlsx`. Open dit bestand.
-> 4.  Vul op het tabblad `rapportages` in welke rapportages (=
->     figurenboeken) je wil aanmaken.
-> 5.  Vul op het tabblad `data` in welke databestand je gebruikt.
-> 6.  Vul op het tabblad `gebiedsniveaus` per rapportage in welke
->     gebiedsniveaus moeten worden gebruikt.
-> 7.  Optionele aanpassing: Standaard gebruikt het script SPSS waarde
->     labels in de output. Wil je deze in de output aanpassen dan vul je
->     het tabblad `labels` in. Voor het figurenboek is dit al ingevuld
->     en hoeft dus niet aangepast te worden (tenzij je andere labels
->     wilt gebruiken).
-> 8.  Haal uit het tabblad `slides` alle regels die indicatoren bevatten
->     die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je
->     maar een deel van OKO-vragen gesteld. Let bij het verwijderen op
->     dat de nummering van de kolom `slide_id` nog klopt. Haal je alle
->     figuren van een slide weg en daarmee de hele slide dan moet je de
->     nummering in `slide_id` aanpassen.
-> 9.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn
->     aanpasbaar via het tabblad `weergave`.
-> 10. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
-> 11. Voer de code in main.R uit.
-> 12. De figurenboeken worden opgeslagen in de map `output`.
-> 13. Aan het einde toont de pipeline een samenvatting: hoeveel
->     rapportages zijn opgeslagen, welke zijn mislukt (met reden) en de
->     totale doorlooptijd. Eén mislukte rapportage stopt de rest van de
->     batch niet.
+1. Klik rechtsboven op de pagina op de groene knop met de tekst `<> Code`. Kies dan onderaan in het drop down-menu de optie `Download ZIP`. Pak het ZIP-bestand uit op de locatie waaruit je wilt werken.
+2. Open het bestand `report_generator.Rproj` en vervolgens het script `main.R`.
+3. Testrun: voer nu direct de code in `main.R` uit (met de projectmap als working directory). De bijgeleverde configuratie en het databestand `data/oko2026.sav` (nep data) worden gebruikt om een figurenboek te maken. Zo kun je testen of packages correct geïnstalleerd zijn en het script op jouw machine werkt. Controleer dat de rapportages in `output/` verschijnen en de samenvatting geen fouten meldt, en ga daarna pas verder met stap 4.
+4. In de map `config` staat de configuratie `configuratie OKO figurenboek 2026.xlsx`. Open dit bestand en sla de configuratie op onder een andere naam.
+5. Vul op het tabblad `rapportages` in welke rapportages (= figurenboeken) je wil aanmaken.
+6. Vul op het tabblad `data` in welk databestand je gebruikt.
+7. Vul op het tabblad `gebiedsniveaus` per rapportage in welke gebiedsniveaus moeten worden gebruikt.
+8. Optionele aanpassing: standaard gebruikt het script SPSS value labels in de output. Wil je deze aanpassen dan vul je het tabblad `labels` in. Voor het figurenboek is dit al ingevuld en hoeft dus niet aangepast te worden (tenzij je andere labels wilt gebruiken).
+9. Haal uit het tabblad `slides` alle regels die indicatoren bevatten die in jouw regio niet zijn uitgevraagd. Waarschijnlijk heb je maar een deel van OKO-vragen gesteld. Let bij het verwijderen op dat de nummering van de kolom `slide_id` nog klopt. Haal je alle figuren van een slide weg en daarmee de hele slide, dan moet je de nummering in `slide_id` aanpassen.
+10. Optionele aanpassing: een deel van de grafiekinstellingen is aanpasbaar via het tabblad `weergave`.
+11. Optionele aanpassing: pas de themakleuren aan in het PowerPoint-template `templates/template OKO figurenboek 2026.pptx` als deze afwijken van je huisstijl (in het diamodel/slide master van het PowerPoint-template). De standaard-kleuren in het template komen overeen met `COLOR_PALETTE` in `main.R`: `#4450C6`, `#FABD15`, `#FF6200`, `#36B03F`, `#E3032C`, `#6EA6FF`. Pas ook `COLOR_PALETTE` aan als je de grafiekkleuren wilt veranderen.
+12. Voer de code in `main.R` opnieuw uit, nu met je eigen configuratie en databestand.
+13. De figurenboeken worden opgeslagen in de map `output`.
+14. Aan het einde toont de pipeline een samenvatting: hoeveel rapportages zijn opgeslagen, welke zijn mislukt (met reden) en de totale doorlooptijd. Eén mislukte rapportage stopt de rest van de rapportages niet.
 
 ### Tabbladen configuratie
 
@@ -72,7 +61,7 @@ genereren. Deze repo is een rewrite van
 | `rapportages` | `bestandsnaam_template` | Bestandsnaam voor het PowerPoint template (wordt opgehaald uit map templates/) |
 | `rapportages` | `tabblad_id` | Naam en sleutel van het tabblad waar de configuratie voor de slides in staat. Verschillende rapportages mogen dezelfde slideconfiguratie gebruiken. Je kunt ook verschillende slideconfiguraties toevoegen en gebruiken per rapportage. |
 | `data` | `data_id` | Unieke naam voor een databestand en sleutel voor koppeling met slideconfiguratie |
-| `data` | `bestandsnaam_data` | Bestandsnaam voor het databestand, incl. extensie (wordt opgehaald uit map data/). Alleen `.sav` bestanden worden ondersteund |
+| `data` | `bestandsnaam_data` | Bestandsnaam voor het databestand, incl. extensie (wordt opgehaald uit map data/) |
 | `data` | `tijd_variabele` | Naam van de variabele met de tijdsaanduiding (meestal Onderzoeksjaar) |
 | `gebiedsniveaus` | `rapportage_id` | Unieke naam voor een rapportage en sleutel voor koppeling met rapportages |
 | `gebiedsniveaus` | `data_id` | Unieke naam voor een databestand en sleutel voor koppeling met data |
@@ -86,8 +75,8 @@ genereren. Deze repo is een rewrite van
 | `labels` | `label` | Label dat moet worden getoond |
 | `slides` | `slide_id` | Naam van slide en sleutel die samen met placeholder_id refereert aan figuur of type content |
 | `slides` | `placeholder_id` | Naam van placeholder en sleutel die samen met slide_id refereert aan figuur of type content |
-| `slides` | `omschrijving` | Kolom die bij een grafiek de grafiektitel bevat, bij type tekst de platte tekst, bij overige tekst types de tekst inclusief placeholder die met regex kunnen worden vervangen door percentages |
-| `slides` | `type` | Type content dat moet worden gegenereerd. Geldige waarden: `staafgrafiek` (staafgrafiek), `inhoudsopgave` (tekst uit `omschrijving`) en `slide` (titel- van datumslide; deze rij wordt overgeslagen bij het bouwen) |
+| `slides` | `omschrijving` | Bij een grafiek (`staafgrafiek`) de grafiektitel; bij `inhoudsopgave` de platte tekst die op de slide geplaatst wordt |
+| `slides` | `type` | Type content dat moet worden gegenereerd. Geldige waarden: `staafgrafiek` (staafgrafiek), `inhoudsopgave` (tekst uit `omschrijving`; momenteel nog niet geïmplementeerd), `datum` (de datum van generatie, bijv. "16 december 2026") en `slide` (titel- of datumslide; deze rij wordt overgeslagen bij het bouwen) |
 | `slides` | `variabele` | Naam van de variabele waarvoor cijfers moeten worden berekend |
 | `slides` | `waarde` | Waarde die moet worden getoond in een figuur of tekst |
 | `slides` | `uitsplitsing_variabele` | Uitsplitsing waarvoor cijfers moeten worden berekend en getoond |
@@ -105,6 +94,8 @@ genereren. Deze repo is een rewrite van
 | `weergave` | `legenda_positie` | Positie van legenda: "t" (boven, standaard), "b" (onder), "l" (links), "r" (rechts) of leeg (geen legenda) |
 | `weergave` | `grafiek_sortering` | Sortering van de x-as van een staafgrafiek: "waarde" = volgorde van voorkomen in de data (standaard), "aflopend" = hoogste totalen procent eerst, "oplopend" = laagste totalen procent eerst (bij een horizontale grafiek wordt de volgorde bij elke sorteervolgorde omgedraaid, zodat de visuele volgorde van boven naar onder overeenkomt met de gekozen sortering) |
 | `weergave` | `grafiek_tick_label` | Positie van tick labels op de x-as van een staafgrafiek: "nextTo" (standaard), "none" (verbergen), "low" of "high" |
+
+Voor het tabblad `weergave` gelden standaardwaarden (`WEERGAVE_DEFAULTS`): `limiet_y_as` = 1, `grafiek_richting` = "verticaal", `legenda_positie` = "t", `grafiek_sortering` = "waarde", `grafiek_tick_label` = "nextTo". Ontbreekt de rij voor een placeholder in `weergave`, dan wordt voor alle instellingen van die grafiek de standaardwaarde gebruikt.
 
 ### Meerdere waarden per regel
 
@@ -132,7 +123,7 @@ Voorbeeld: één regel met `variabele` = `LBAGK3S20; LBAGK3S27` en
 `waarde` = `1; 1` levert twee slide-rijen op, één per variabele.
 
 Rijen zonder waarden (zoals een titelpagina of inhoudsopgave) blijven
-één regel en kregen `NA` in deze kolommen.
+één regel en krijgen `NA` in deze kolommen.
 
 ### Weegtypes
 
@@ -147,7 +138,7 @@ hoe gewogen wordt:
 
 ### Minimale aantallen
 
-Twee drempels in `main.R` bepalen of een percentage getoond mag worden:
+Twee drempels bepalen of een percentage getoond mag worden:
 `MIN_CELL_N` (minimum aantal respondenten in een cel) en
 `MIN_SUBGROUP_N` (minimum omvang van de subgroep waarbinnen het percentage
 berekend wordt). Voor elke cel wordt `show_pct` berekend: `TRUE` als zowel
@@ -156,33 +147,13 @@ aan de drempels voldoet. Cellen die niet voldoen verschijnen niet in de
 rapportages (grafieken); in de resultatentabel blijven alle rijen staan,
 met de `show_pct`-kolom als filter.
 
-### Kolommen resultatentabel
+### Instellingen
 
-variabele, variabele_label, waarde, waarde_label, gebied_variabele,
-gebiedsniveau_id, gebied_waarde, gebied_waarde_label,
-uitsplitsing_variabele, uitsplitsing_waarde, uitsplitsing_waarde_label,
-n, n_weighted, n_total, pct, pct_weighted, show_pct
+Boven de pipeline-aanroep in `main.R` staan de aanpasbare instellingen:
 
-### Conventies
-
-| Laag | Taal | Voorbeeld |
+| Instelling | Standaard | Doel |
 |----|----|----|
-| Configuratie (tabbladen, kolommen) | Nederlands | `rapportages`, `weegfactor_gebied`, `slides_tabblad` |
-| Variabelen in data / placeholders | Zoals in de bron | `GENDER`, `Onderzoeksjaar` |
-| R-code (functienamen, variabelen) | Engels (snake_case) | `compute_counts()`, `weight_variable` |
-| R-code | Altijd namespace expliciet voor niet-basis-R functies | `dplyr::filter()`, `haven::read_sav()` |
-
-### Bestandsstructuur
-
-```         
-project/
-├── config/
-│   └── config.xlsx
-├── templates/
-│   └── *.pptx
-├── output/
-│   └── *.pptx
-├── data/
-│   └── *.sav
-└── R/
-```
+| `MIN_CELL_N` | 2 | Minimum aantal respondenten in een cel om een percentage te tonen |
+| `MIN_SUBGROUP_N` | 70 | Minimum omvang van de subgroep waarbinnen het percentage wordt berekend |
+| `GLOBAL_FONT` | "Century Gothic" | Font voor grafiektekst |
+| `COLOR_PALETTE` | `#4450C6`, `#FABD15`, `#FF6200`, `#36B03F`, `#E3032C`, `#6EA6FF` | Kleurenvolgorde voor categorieën in grafieken |
