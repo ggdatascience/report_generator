@@ -1,3 +1,14 @@
+#' Bouwen van het mschart-thema
+#'
+#' Maakt een mschart-thema met de projectlettertipes en -formaten: titel
+#' vetgedrukt, as- en assenbetekenislabels in de projectfont, geen rasterlijnen
+#' en zichtbare as-ticks.
+#'
+#' @param font Lettertype voor de grafiek. Standaard `GLOBAL_FONT`.
+#' @param legend_position Positie van de legenda (`l`, `t`, `r`, `b` of `""`).
+#'
+#' @return Een `mschart`-thema-object.
+#' @keywords internal
 build_chart_theme <- function(font = GLOBAL_FONT, legend_position) {
   mschart::mschart_theme(
     main_title      = officer::fp_text(font.size = 9, bold = TRUE, font.family = font, color = "black"),
@@ -13,6 +24,25 @@ build_chart_theme <- function(font = GLOBAL_FONT, legend_position) {
   )
 }
 
+#' Toepassen van de grafiek-stijl
+#'
+#' Past de gestandaardiseerde opmaak toe op een mschart-grafiek: transparante
+#' omtrek, assen zonder raster/ticks-markeringen, percentage-formaat op de
+#' y-as en datapercantages, het projectthema en de grafiekrichting.
+#'
+#' @param graph Het mschart-object om op in te stylen.
+#' @param graph_title Titel voor de grafiek; `NULL` laat de titel weg.
+#' @param chart_direction `verticaal` of `horizontaal` (Nederlandse configwaarde).
+#' @param tick_label_position Positie van de tick labels (`low`, `high`, `nextTo`).
+#' @param y_limit Bovengrens van de y-as.
+#' @param data_labels Of de datapercantages bij de staven getoond worden.
+#' @param label_position Positie van de datapercantages (`outEnd`, `inEnd`, ...).
+#' @param label_color Kleur van de datapercantages.
+#' @param font Lettertype voor de grafiek. Standaard `GLOBAL_FONT`.
+#' @param legend_position Positie van de legenda.
+#'
+#' @return Het gestylede mschart-object.
+#' @keywords internal
 apply_chart_style <- function(graph,
                               graph_title = NULL,
                               chart_direction = "vertical",

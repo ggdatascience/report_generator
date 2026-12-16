@@ -1,4 +1,14 @@
-# Bouwt één rapport-deck: voegt slides toe per distinct slide_id en vult elke placeholder.
+#' Bouwen van één rapport-deck
+#'
+#' Voegt per distinct slide_id een slide toe aan het template-deck en vult elke
+#' placeholder (behalve `type == "slide"`) met gegenereerde content: een
+#' mschart-grafiek, datum of omschrijvingstekst.
+#'
+#' @param report Lijst zoals door `prepare_report()` met report_row,
+#'   slide_config, report_data en plan.
+#'
+#' @return Een `pptx`-object met de ingevulde slides.
+#' @keywords internal
 build_report <- function(report) {
 
   pptx <- officer::read_pptx(
@@ -34,6 +44,16 @@ build_report <- function(report) {
   pptx
 }
 
+#' Opslaan van één rapport
+#'
+#' Maakt de output-map indien nodig en schrijft het rapport-deck naar de
+#' opgegeven bestandsnaam.
+#'
+#' @param report Lijst zoals door `prepare_report()`.
+#' @param output_dir Map waar het rapport naartoe geschreven wordt.
+#'
+#' @return Invisible; schrijft het .pptx-bestand naar output_dir.
+#' @keywords internal
 save_report <- function(report, output_dir) {
 
   create_dir(output_dir)
@@ -44,8 +64,20 @@ save_report <- function(report, output_dir) {
   )
 }
 
-# Door alle rapportages; een fout geeft een waarschuwing in plaats van de batch te stoppen.
-# Geeft per rapportage terug of deze geslaagd is, met bestandsnaam en foutmelding.
+#' Maken en opslaan van alle rapportages
+#'
+#' Doorloopt alle rapportages uit de config en rendert elke rapportage apart.
+#' Een fout per rapportage geeft een waarschuwing in plaats van de batch te
+#' stoppen; per rapportage wordt gerapporteerd of dit geslaagd is, met
+#' bestandsnaam en foutmelding.
+#'
+#' @param config Ingelezen workbook-configuratie.
+#' @param results Tibble met alle berekende resultaten.
+#' @param output_dir Map waar de rapportages naartoe geschreven worden.
+#'
+#' @return Lijst met per rapportage een entry: `rapportage_id`, `gelukt`,
+#'   `bestandsnaam` en `fout` (of `NULL`).
+#' @keywords internal
 build_all_reports <- function(config, results, output_dir) {
 
   create_dir(output_dir)

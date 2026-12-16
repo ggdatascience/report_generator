@@ -1,5 +1,21 @@
-# Voert de volledige rapportage-pipeline uit: valideer packages en configuratie,
-# laad data, bereken resultaten, genereer content, render rapportages en schrijf de samenvatting.
+#' Uitvoeren van de volledige rapportage-pipeline
+#'
+#' Doorloopt de volledige pipeline: controleert packages, valideert de
+#' configuratie, laadt en valideert databestanden, berekent aantallen en
+#' percentages per slide, rendert de rapportages en schrijft optioneel de
+#' resultatentabel. Elke rapportage wordt geïsoleerd gerenderd; fouten per
+#' rapportage onderdrukken de rest en worden in de samenvatting gerapporteerd.
+#'
+#' @param config_path Bestandspad naar het config-bestand (.xlsx).
+#' @param data_dir Map met de databestanden. Standaard `DATA_DIR`.
+#' @param output_dir Map waar de rapportages en resultatentabel naartoe gaan.
+#'   Standaard `OUTPUT_DIR`.
+#' @param save_results Of de resultatentabel als .xlsx opgeslagen wordt.
+#'
+#' @return Invisible; de pipeline wordt afgebroken via `assert_valid()` wanneer
+#'   de configuratie of databestanden ongeldig zijn. Resultaten worden tijdens
+#'   de loop gerapporteerd via `cli`-berichten.
+#' @keywords internal
 run_report_pipeline <- function(
   config_path, 
   data_dir = DATA_DIR, 

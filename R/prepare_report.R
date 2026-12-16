@@ -1,4 +1,15 @@
-# Alles wat build_report nodig heeft voor één rapportage. Geen officer, geen bestanden.
+#' Voorbereiden van één rapportage
+#'
+#' Bundelt alles wat `build_report()` nodig heeft voor één rapportage: de
+#' rapportageregel, de slide-configs van het tabblad, de resultaten voor dit
+#' rapportagegebied en het slide-plan. Geen officer of bestanden in deze fase.
+#'
+#' @param config Ingelezen workbook-configuratie.
+#' @param results Tibble met alle berekende resultaten.
+#' @param report_id De rapportage-ID.
+#'
+#' @return Lijst met `report_row`, `slide_config`, `report_data` en `plan`.
+#' @keywords internal
 prepare_report <- function(config, results, report_id) {
 
   report_row   <- get_report_config(config, report_id)

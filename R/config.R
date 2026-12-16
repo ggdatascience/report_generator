@@ -1,3 +1,16 @@
+#' Valideren van de config-tabbladen
+#'
+#' Controleert of de vereiste tabbladen aanwezig zijn en of elke tabblad de
+#' vereiste kolommen bevat. Elke vastgestelde vaststelling wordt als regel in
+#' een foutentabel geretourneerd.
+#'
+#' @param config Lijst met namen met ingelezen tabbladen, zoals door `load_config()`.
+#' @param required_tables Lijst met per tabblad de vereiste kolommen. Standaard
+#'   `REQUIRED_TABLES`.
+#'
+#' @return Tibble met kolommen `tabblad`, `probleem` en (ind van toepassing)
+#'   `ontbrekende_kolom`; leeg wanneer de config in orde is.
+#' @keywords internal
 validate_config <- function(config, required_tables = REQUIRED_TABLES) {
   
   purrr::map_dfr(names(required_tables), \(tabblad) {
@@ -18,6 +31,18 @@ validate_config <- function(config, required_tables = REQUIRED_TABLES) {
 
 }
 
+#' Inlezen en opbouwen van de workbook-configuratie
+#'
+#' Leest het config-bestand in, breidt de slide-configs uit tot één rij per
+#' variabele-combinatie (`unnest_slide_configs`) en verzamelt split-lengte-
+#' afwijkingen per tabblad in `slide_config_errors`.
+#'
+#' @param path Bestandspad naar het config-bestand (.xlsx).
+#'
+#' @return Lijst met namen met de tabbladen, waarbij `slide_configs` een lijst met
+#'   namen is van de uitgevouwen slide-configs per tabblad en `slide_config_errors`
+#'   een foutentabel bevat (leeg wanneer alles in orde is).
+#' @keywords internal
 load_config <- function(path) {
 
   check_file_exists(path)
@@ -46,15 +71,21 @@ CONFIG_TABBLAD <- "rapportages"
 # worden; numerieke kolommen gaan per regel mee het meervoud uit.
 MULTI_VALUE_COLUMNS <- c("variabele", "waarde", "data_id", "gebiedsniveau_id", "tijd_waarde")
 
-# Alle kolommen die bij het uitnesten worden meegenomen.
+# Alle kolommen die bij het uitvouwen worden meegenomen.
 UNNEST_COLUMNS <- MULTI_VALUE_COLUMNS
 
-# Werk elke slide-config (tabblad die in rapportages$tabblad_id staat) om naar
-# één rij per variabele-combinatie. Cellen mogen meerdere waarden bevatten,
-# gescheiden door ";" (spaties worden getrimd). Slides zonder waarden (zoals
-# titel- en inhoudsopgaven) blijven één rij met NA's.
-# Geeft een list terug met $slide_configs (named list, één entry per tabblad)
-# en $errors (validate-config-formaat).
+#' Uitvouwen van de slide-configs per tabblad
+#'
+#' Neemt elke slide-config (het tabblad dat in `rapportages$tabblad_id` staat)
+#' om naar één rij per variabele-combinatie via `unnest_slide_config()`, en
+#' geeft de uitgevouwen configs plus de per-tabblad-uitkomsten terug. Controleert
+#' ook of de genoemde tabbladen bestaan in het workbook.
+#'
+#' @param config Lijst met namen met ingelezen tabbladen.
+#'
+#' @return Lijst met `slide_configs` (lijst met namen, één entry per tabblad) en
+#'   `per_tabblad` (de ruwe, niet-uitgevouwen slide-tabbladen).
+#' @keywords internal
 unnest_slide_configs <- function(config) {
 
   tabbladen <- unique(config[[CONFIG_TABBLAD]]$tabblad_id)
@@ -76,6 +107,19 @@ unnest_slide_configs <- function(config) {
 
 }
 
+#' Uitvouwen van één slide-config-tabblad
+#'
+#' Splitst de celwaarden in de multi-value kolommen op ";" tot één rij per
+#' variabele-combinatie, herhaalt niet-splitsbare kolommen (bijv. numerieke
+#' `tijd_waarde`) per bronrij, en houdt slides zonder waarden (titel- en
+#' inhoudsopgaven) als één rij met NA's in de geneste kolommen. Slides blijven
+#' in de oorspronkelijke volgorde.
+#'
+#' @param slides Tibble met de slide-configs van één tabblad.
+#'
+#' @return Tibble met één rij per variabele-combinatie; `waarde` en
+#'   `tijd_waarde` als numeriek.
+#' @keywords internal
 unnest_slide_config <- function(slides) {
   
   slides <- slides |>
@@ -149,7 +193,16 @@ unnest_slide_config <- function(slides) {
 
 }
 
-# Aantal elementen na splitzen van één bronrij over de splitkolommen.
+#' Tellen van te splitsen elementen per bronrij
+#'
+#' Bepaalt over hoeveel kolommen (de splitkolommen) één bronrij uit elkaar moet
+#' worden gehaald: het maximum aantal ";"-gesplitste elementen over de
+#' teksten. Zonder tekstwaarden telt de rij als één element.
+#'
+#' @param ... Waarden van de splitkolommen voor één bronrij.
+#'
+#' @return Integer met het aantal elementen na splitzen.
+#' @keywords internal
 split_count_row <- function(...) {
 
   waarden <- list(...)
@@ -161,12 +214,20 @@ split_count_row <- function(...) {
 
 }
 
-# Vergelijkt per bronrij het aantal elementen na splitzen van variabele en waarde.
-# Toegestaan: evenveel variabelen als waarden (paarsgewijs), of één variabele met
-# meerdere waarden. Dat laatste betekent "alle categorieën van deze variabele" en
-# wordt door unnest() automatisch afgetild. Meerdere variabelen met één waarde blijft
-# een fout, omdat dat meestal een vergeten waarde aangeeft.
-# Geeft een tibble met afwijkingen terug (validate-config-formaat), of een lege tibble.
+#' Controleren van split-lengtes in slide-configs
+#'
+#' Vergelijkt per bronrij het aantal ";"-gesplitste elementen in `variabele`
+#' en `waarde`. Toegestaan: evenveel variabelen als waarden (paarsgewijs), of
+#' één variabele met meerdere waarden (betekent "alle categorieën van deze
+#' variabele"). Meerdere variabelen met één waarde is een fout, omdat dat
+#' meestal een vergeten waarde aangeeft.
+#'
+#' @param slides Tibble met slide-configs van één tabblad.
+#' @param tabblad Optionele tabbladnaam voor de foutentabel.
+#'
+#' @return Tibble in validate-config-formaat met afwijkingen, of een lege
+#'   tibble wanneer alles in orde is.
+#' @keywords internal
 check_split_lengths <- function(slides, tabblad = NA_character_) {
 
   # alleen tekstkolommen zijn splitsbaar; een numerieke waarde telt als één element.
@@ -199,7 +260,15 @@ check_split_lengths <- function(slides, tabblad = NA_character_) {
 
 }
 
-# Aantal elementen na splitzen op ";". NA of leeg telt als één element.
+#' Tellen van ";"-gesplitste elementen in één celwaarde
+#'
+#' Bepaalt het aantal elementen in een celwaarde na splitsen op ";".
+#' `NA` of een lege waarde telt als één element.
+#'
+#' @param x Character-scalar met de celwaarde.
+#'
+#' @return Integer met het aantal elementen.
+#' @keywords internal
 split_count <- function(x) {
 
   if (is.na(x) || trimws(x) == "") return(1L)
@@ -208,6 +277,20 @@ split_count <- function(x) {
 
 }
 
+#' Valideren van de slide-configs
+#'
+#' Controleert per tabblad: of de vereiste kolommen aanwezig zijn, of
+#' berekeningsrijen (met variabele) een `tijd_waarde` hebben (anders wordt er
+#' niet op jaar gefilterd), en of de enum-kolommen (`ENUM_SLIDE_CONFIG`)
+#' geldige waarden bevatten.
+#'
+#' @param slide_configs Lijst met namen met uitgevouwen slide-configs per tabblad.
+#' @param required_columns Vereiste kolommen per slide-config-tabblad. Standaard
+#'   `REQUIRED_SLIDE_CONFIG_COLUMNS`.
+#'
+#' @return Tibble in validate-config-formaat met alle vastgestelde problemen;
+#'   leeg wanneer alles in orde is.
+#' @keywords internal
 validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SLIDE_CONFIG_COLUMNS) {
 
   problems <- purrr::map_dfr(names(slide_configs), \(tabblad_id) {
@@ -258,8 +341,16 @@ validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SL
 
 }
 
-# Enum-controles op het weergave-tabblad: grafiek_richting, legenda_positie,
-# grafiek_sortering. Geeft een tibble in validate-config-formaat terug.
+#' Valideren van het weergave-tabblad
+#'
+#' Controleert de enum-kolommen van het weergave-tabblad (`ENUM_WEERGAVE`):
+#' `grafiek_richting`, `legenda_positie` en `grafiek_sortering`.
+#'
+#' @param weergave Tibble met het weergave-tabblad, of `NULL`/leeg.
+#'
+#' @return Tibble in validate-config-formaat met enum-afwijkingen; een lege
+#'   tibble wanneer het tabblad leeg is of alles in orde is.
+#' @keywords internal
 validate_weergave <- function(weergave) {
 
   if (is.null(weergave) || nrow(weergave) == 0) {

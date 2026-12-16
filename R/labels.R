@@ -1,5 +1,16 @@
-# Vervang standaardlabels (uit SPSS-attributen) door labels uit het configuratie-tabblad "labels".
-# Sleutel: variabele + waarde. Ontbrekende matches laten het bestaande label staan.
+#' Toepassen van label-overlay uit de config
+#'
+#' Vervangt de standaardlabels (uit SPSS-attributen) voor variabele-, gebieds-
+#' en uitsplitsingswaarden door de labels uit het configuratie-tabblad "labels".
+#' Sleutel: variabele + waarde. Ontbrekende matches laten het bestaande label staan.
+#'
+#' @param counts Tibble met telresultaten met kolomlabels
+#'   (`waarde_label`, `gebied_waarde_label`, `uitsplitsing_waarde_label`).
+#' @param labels_config Tibble met het labels-tabblad (`variabele`, `waarde`,
+#'   `label`), of leeg/`NULL`.
+#'
+#' @return Tibble met eventueel aangepaste kolomlabels.
+#' @keywords internal
 apply_config_labels <- function(counts, labels_config) {
 
   if (is.null(labels_config) || nrow(labels_config) == 0) {
@@ -16,8 +27,20 @@ apply_config_labels <- function(counts, labels_config) {
 
 }
 
-# Vervang label_col voor de variabele die in variabele_col staat, matching op (variabele, waarde_col).
-# Rijen zonder match in de labels-tabel houden hun bestaande label.
+#' Vervangen van labels voor één variabele
+#'
+#' Vervangt `label_col` voor de variabele die in `variabele_col` staat, met
+#' matching op (variabele, `waarde_col`). Rijen zonder match in de labels-tabel
+#' houden hun bestaande label.
+#'
+#' @param data Tibble met de te vervangen kolomlabels.
+#' @param labels Tibble met het labels-tabblad.
+#' @param variabele_col Naam van de variabele-kolom in `data`.
+#' @param waarde_col Naam van de waarde-kolom in `data`.
+#' @param label_col Naam van de te vervangen labelkolom in `data`.
+#'
+#' @return Tibble met vervangen (of ongewijzigde) labels.
+#' @keywords internal
 replace_labels <- function(data, labels, variabele_col, waarde_col, label_col) {
 
   var_naam <- data[[variabele_col]][[1]]

@@ -137,6 +137,13 @@ hoe gewogen wordt:
 | `indicator` | Gebruik `weegfactor_indicator` zoals opgegeven in de slides-sheet |
 | `ongewogen` | Geen weging |
 
+### Documentatie in de code
+
+Alle functies in `R/` zijn voorzien van roxygen-documentatie in het Nederlands
+(functiedoel, argumenten en return-waarde). De documentatie is intern (`@keywords
+internal`): het project is een broncode-script, geen installeerbaar package, dus
+de blokken zijn bestemd voor leesbaarheid in de editor — niet voor `?`-hulp.
+
 ### Minimale aantallen
 
 Twee drempels bepalen of een percentage getoond mag worden:

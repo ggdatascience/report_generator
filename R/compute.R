@@ -1,3 +1,19 @@
+#' Opstellen van het berekeningsplan
+#'
+#' Voegt de slide-configs samen met de databron- en gebiedsniveau-configuratie tot
+#' één plan: per slide/placeholder welke variabele, gebieds-, tijd- en weegfactor-
+#' kolom gebruikt moet worden. Rijen zonder variabele (niet-berekende placeholders)
+#' worden gefilterd.
+#'
+#' @param data_config Tibble met databron-configuratie (o.a. `data_id`, `tijd_variabele`).
+#' @param gebiedsniveau_config Tibble met gebiedsniveau-configuratie
+#'   (`data_id`, `gebiedsniveau_id`, `gebied_variabele`, `weegfactor_gebied`).
+#' @param slide_configs Lijst van tibble's met slide-configs per rapportage/tabblad.
+#'
+#' @return Tibble met kolommen `data_id`, `variabele`, `uitsplitsing_variabele`,
+#'   `gebiedsniveau_id`, `gebied_variabele`, `tijd_variabele`, `tijd_waarde` en
+#'   `weegfactor_variabele`, met dubbele regels verwijderd.
+#' @keywords internal
 create_computation_plan <- function(data_config, gebiedsniveau_config, slide_configs) {
   
   data_config_selection <- data_config |> 
@@ -24,6 +40,19 @@ create_computation_plan <- function(data_config, gebiedsniveau_config, slide_con
   
 }
 
+#' Berekenen van aantallen per groep
+#'
+#' Telt de regels per combinatie van groepsvariabelen. Optioneel wordt een
+#' weegfactor-som (`n_weighted`) mee berekend. Rijen met NA in één van de
+#' groepsvariabelen worden weggefilterd.
+#'
+#' @param data Tibble met de te tellen data.
+#' @param group_vars Character-vector met groepsvariabelen.
+#' @param weight_variable Optioneel varnaam van de weegfactor.
+#'
+#' @return Tibble met kolommen `n` en `n_weighted`, één regel per
+#'   groepsvariabele-combinatie.
+#' @keywords internal
 compute_counts <- function(data, group_vars, weight_variable = NULL) {
   
   has_weight <- !is.null(weight_variable) && !is.na(weight_variable)
@@ -42,6 +71,19 @@ compute_counts <- function(data, group_vars, weight_variable = NULL) {
   
 }
 
+#' Berekenen van alle aantallen volgens het berekeningsplan
+#'
+#' Doorloopt het berekeningsplan en telt per slide/placeholder de aantallen,
+#' eventueel gefilterd op `tijd_waarde` en gewogen met de ingestelde
+#' weegfactor. De ruwe uitkomsten worden via `format_counts()` omgezet naar het
+#' definitieve resultaatformaat.
+#'
+#' @param data_list Lijst met namen met geladen datasets, één per `data_id`.
+#' @param computation_plan Tibble zoals geretourneerd door `create_computation_plan()`.
+#' @param labels_config Optionele config-overlay voor kolomlabels.
+#'
+#' @return Tibble met de berekende aantallen per slide/placeholder.
+#' @keywords internal
 compute_all_counts <- function(data_list, computation_plan, labels_config = NULL) {
 
   purrr::pmap(
@@ -72,6 +114,25 @@ compute_all_counts <- function(data_list, computation_plan, labels_config = NULL
 
 
 
+#' Opmaken van de telresultaten tot het definitieve formaat
+#'
+#' Verrijkt een `compute_counts()`-resultaat met variabele- en gebiedscontext,
+#' vertaalt labelled waarden naar hun labels (`waarde_label` e.d.) en past de
+#' config-overlay van labels toe. Kolommen worden hernoemd naar het
+#' rapportageformaat (`waarde`, `gebied_waarde`, `uitsplitsing_waarde`).
+#'
+#' @param counts Tibble zoals geretourneerd door `compute_counts()`.
+#' @param variabele Naam van de te tellen variabele.
+#' @param variabele_label Label van de te tellen variabele (uit labelled metadata).
+#' @param uitsplitsing_variabele Optionele variabele-naam voor uitsplitsing.
+#' @param gebied_variabele Naam van de gebiedsvariabele.
+#' @param gebiedsniveau_id ID van het gebiedsniveau.
+#' @param labels_config Optionele config-overlay voor kolomlabels.
+#' @param tijd_waarde De gefilterde jaarwaarde; `NA` wanneer niet op jaar gefilterd.
+#'
+#' @return Tibble in het definitieve resultaatformaat met labelkolommen en
+#'   `n`/`n_weighted`.
+#' @keywords internal
 format_counts <- function(counts, variabele, variabele_label, uitsplitsing_variabele, gebied_variabele, gebiedsniveau_id, labels_config = NULL, tijd_waarde = NA_real_) {
   
   has_uitsplitsing <- !is.na(uitsplitsing_variabele)
@@ -108,6 +169,17 @@ format_counts <- function(counts, variabele, variabele_label, uitsplitsing_varia
 }
 
 
+#' Berekenen van percentages op de telresultaten
+#'
+#' Berekent per variabele/gebied/uitsplitsingscombinatie het totaal (`n_total`),
+#' het (ongewogen en gewogen) percentage per regel, en zet `show_pct` op `TRUE`
+#' wanneer de cel grote genoeg is om te tonen (`MIN_CELL_N` en `MIN_SUBGROUP_N`).
+#'
+#' @param counts Tibble met telresultaten zoals geretourneerd door
+#'   `compute_all_counts()`.
+#'
+#' @return Tibble met extra kolommen `n_total`, `pct`, `pct_weighted` en `show_pct`.
+#' @keywords internal
 compute_all_percentages <- function(counts) {
   
   counts |>

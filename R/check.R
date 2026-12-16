@@ -9,13 +9,7 @@
 #' @return Invisible `TRUE` als alle packages geïnstalleerd zijn, anders wordt
 #'   een fout gegenereerd.
 #'
-#' @examples
-#' \dontrun{
-#' # Controleer de standaard vereiste packages
-#' check_required_packages()
-#' }
-#'
-#' @export
+#' @keywords internal
 check_required_packages <- function(required_packages = REQUIRED_PACKAGES) {
   
   missing_packages <- setdiff(required_packages, row.names(installed.packages()))
@@ -38,11 +32,21 @@ check_required_packages <- function(required_packages = REQUIRED_PACKAGES) {
   invisible(TRUE)
 }
 
+#' Controleren of een bestand bestaat
+#'
+#' Controleert of het opgegeven pad naar een bestaand bestand wijst. Bestaat het
+#' niet, dan wordt een foutmelding gegenereerd.
+#'
+#' @param path Het te controleren bestandspad.
+#'
+#' @return Invisible `TRUE` als het bestand bestaat; anders wordt een fout
+#'   gegenereerd.
+#' @keywords internal
 check_file_exists <- function(path) {
   
   if (!file.exists(path)) {
     
-    rlang::abort(message = paste("Controleer de opgegeven padnaam:", path, "is niet gevonden."))
+    rlang::abort(paste0("Bestand niet gevonden: ", path))
     
   }
   

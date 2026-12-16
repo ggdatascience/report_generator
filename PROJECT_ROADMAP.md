@@ -71,9 +71,16 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 
 - [x] README: install-stap (Voorbereiding), testrun met de bijgeleverde fake data als
       stap in het stappenplan, kolomreferentie, instellingen en themakleuren gedocumenteerd
+- [x] Roxygen-docs (Nederlands) toegevoegd aan alle functies in R/: beschrijvende
+      titel, beschrijving, @param/@return, `@keywords internal`. Convention: internal
+      i.p.v. @export (geen broncode-pakket; main.R sourcet R/ in de global environment).
+      constants.R bevat alleen constanten (geen roxygen nodig); dubbele # comments
+      die met de roxygen-blokken overlapten zijn opgeruimd.
 - [ ] Werkend end-to-end voorbeeld met fake data (deels gedekt: testrun in stappenplan
       draait de pipeline op data/oko2026.sav)
-- [ ] Foutmeldingen consequent Nederlands maken (projectconventie)
+- [x] Foutmeldingen consequent Nederlands maken: bestaande fouten zijn Nederlands;
+      in check.R is de foutmelding herformuliert ("Bestand niet gevonden: <path>").
+      Nieuwe functies gebruiken door consistent Nederlands ("Bestaat niet", "ontbreekt")
 - [ ] DESCRIPTION-file indien installeerbaar package
 - [ ] data/fake_data.R verplaatsen naar inst/testdata/ of verwijderen
 

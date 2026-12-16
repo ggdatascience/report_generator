@@ -1,4 +1,4 @@
-# Packages die geinstalleerd moeten zijn om het script uit te kunnen voeren
+# Packages die geïnstalleerd moeten zijn om het script uit te kunnen voeren
 REQUIRED_PACKAGES <- c("cli", "dplyr", "haven", "knitr", "labelled", "mschart", "officer", "purrr", "rlang", "readxl", "tibble", "tidyr", "writexl")
 
 # Pad-constanten
