@@ -106,7 +106,8 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] layout.R: build_chart_theme, apply_chart_style (font, legend, axes, data labels)
 - [x] build_ms_barchart: x-as en legenda-volgorde via factor levels (mschart sorteert anders alfabetisch);
       `sort_x` parameter ("waarde" = volgorde van voorkomen, "aflopend"/"oplopend" = gesorteerd op
-      totalen procent; bij "aflopend" + horizontale richting omgedraaid zodat de hoogste bovenaan staan).
+      totalen procent). Bij horizontale richting wordt de categorie-volgorde altijd omgedraaid
+      (elke sorteervolgorde, want PowerPoint rendert de eerste categorie onderaan).
       Gewired naar weergave-kolom `grafiek_sortering`
       (REQUIRED_TABLES + WEERGAVE_DEFAULTS + GRAFIEK_SORTERING in constants.R; generate_content geeft
       `element$grafiek_sortering` door. **Config-nodig:** kolom `grafiek_sortering` toevoegen aan het

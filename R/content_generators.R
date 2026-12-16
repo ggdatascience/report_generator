@@ -46,12 +46,12 @@ build_ms_barchart <- function(
       dplyr::summarise(sleutel = max(pct), .groups = "drop") |>
       dplyr::arrange(richting(sleutel)) |>
       dplyr::pull(waarde_label)
-    # Bij horizontale staafdiagrammen rendert PowerPoint de eerste categorie
-    # onderaan. De volgorde wordt daarom volledig omgekeerd (voor zowol oplopend
-    # als aflopend), zodat de visuele volgorde van boven naar onder overeenkomt
-    # met de gekozen sorteervolgorde: oplopend = laag bovenaan, aflopend = hoog bovenaan.
-    if (chart_direction == "horizontaal") x_order <- rev(x_order)
   }
+  # Bij horizontale staafdiagrammen rendert PowerPoint de eerste categorie
+  # onderaan. De volgorde wordt daarom volledig omgekeerd (voor elke sorteervolgorde:
+  # "waarde", oplopend en aflopend), zodat de visuele volgorde van boven naar onder
+  # respectievelijk de data-orde of de gekozen sorteervolgorde weerspiegelt.
+  if (chart_direction == "horizontaal") x_order <- rev(x_order)
 
   # Legenda (serievolsorde) volgt de factor levels van de groepskolom:
   # bij een verticale grafiek van boven naar onder, bij een horizontale grafiek
