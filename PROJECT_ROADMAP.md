@@ -28,7 +28,9 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       row-wise mee (numeriek, dus niet te splitsen), coerceert `waarde` en `tijd_waarde` naar numeriek
 - [x] Rijen zonder waarden blijven één regel met NA's (titel- en inhoudsopgaven)
 - [x] `check_split_lengths()` meldt afwijkende lengtes van `variabele` vs `waarde` als fouten-tibble
-      i.p.v. een abort; meegenomen in `assert_valid()` samen met de overige configuratiefouten
+      i.p.v. een abort; meegenomen in `assert_valid()` samen met de overige configuratiefouten.
+      Alle slideconfiguratie-fouten hebben nu een `tabblad`-kolom met de naam van het
+      slideconfiguratie-tabblad zelf, consistent met `validate_config()`
 - [x] Eén variabele met meerdere waarden is toegestaan ("alle categorieën van deze variabele");
       `unnest_slide_configs()` tilt de variabele af over de waarden. Meerdere variabelen met één
       waarde blijft een fout
@@ -39,9 +41,11 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 - [x] Documentatie: README-sectie "Meerdere waarden per regel"
 - [x] Getest op beide config-workbooks (één slide-tabblad en twee slide-tabbladen) en op
       edge cases (meerdere waarden in `data_id`, spaties rond de scheiding, lengte-afwijking)
-- [ ] **Config-nodig:** error-case config `test/Configuratie met fouten in config.xlsx` heeft het
-      rapportage-tabblad hernoemd naar `rapportages_fout`, dus `unnest_slide_configs()` vindt geen
-      slide-tabbladen en de slidevalidatie draait leeg. Naam terugzetten naar `rapportages`.
+- [x] ~~**Config-nodig:** error-case config `test/Configuratie met fouten in config.xlsx`~~
+      Vervangen: nieuwe error-case workbooks in `test/fouten/` (afgeleid van de actuele
+      OKO-2026-config): `config.xlsx` (kolom ontbreekt x2, tijd_waarde ontbreekt,
+      split-lengte-afwijking) en `data.xlsx` (variabele ontbreekt in datafile).
+      Oude error-configs verwijderd.
 
 ## Phase 2: Finalize Config Schema & Validation
 
@@ -139,6 +143,9 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
 
 ## Phase 6: Testing
 
+- [x] Error-case tests: `test/error_cases.R` met verwachte foutentabellen voor
+      `test/fouten/config.xlsx` (configuratiefouten) en `test/fouten/data.xlsx`
+      (ontbrekende variabele in datafile)
 - [ ] Unit tests: compute (count, percentage, weighted, unweighted, uitsplitsing)
 - [ ] Unit tests: validation (missing columns, bad enums, broken cross-refs)
 - [ ] Integration: small .sav + 1-slide template -> verify output .pptx
@@ -174,6 +181,14 @@ Rendert de resultaten in .pptx-rapporten met tekst en mschart-grafieken via offi
       `get_slide_names`, and `get_content_data` removed.
 - [ ] No unit tests; test/ only has error-case xlsx configs
 - [x] ~~Stray `??mschart::mschart_theme` token aan het einde van layout.R~~ Verwijderd.
+- [x] Oude test-artefacten opgeruimd: `data/data.sav`, `data/data2.sav` en
+      `data/percentages.xlsx` verwijderd; `output/` en Excel lock bestanden (`~$*`)
+      toegevoegd aan `.gitignore` en uit git gehaald; dode functies verwijderd
+      (`get_content_data`, `get_placeholder_weergave`, `validate_all_present`);
+      `fake_data.R` beperkt tot de oko2026-sectie; `general testing.R` verwijderd.
+- [x] `error_cases.R` herschreven: valideert `test/fouten/config.xlsx` en
+      `test/fouten/data.xlsx` tegen verwachte foutentabellen ( GESLAAGD/GEFAALD
+      per case i.p.v. handmatig console-readen). Bouwt geen rapportages.
 - [x] ~~`type`-waarden in de config zijn `slide`, `text` en `barchart`, maar `generate_content()`
       switcht op `staafgrafiek`, `datum` en `inhoudsopgave`~~ Niet van toepassing op de actuele
       config: `type` gebruikt `staafgrafiek`, `inhoudsopgave` en `slide`; `slide`-rijen worden

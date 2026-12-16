@@ -28,7 +28,11 @@ load_config <- function(path) {
 
   result <- unnest_slide_configs(config)
   config$slide_configs <- result$slide_configs
-  config$slide_config_errors <- result$errors
+  # Split-lengte-fouten per slide-tabblad, met de naam van dat tabblad als `tabblad`.
+  config$slide_config_errors <- purrr::imap_dfr(
+    result$per_tabblad,
+    \(slides, tabblad_id) check_split_lengths(slides, tabblad = tabblad_id)
+  )
 
   config
 
@@ -63,11 +67,11 @@ unnest_slide_configs <- function(config) {
     ))
   }
 
-  results <- purrr::map(config[tabbladen], unnest_slide_config)
+  results <- purrr::set_names(purrr::map(config[tabbladen], unnest_slide_config), tabbladen)
 
   list(
-    slide_configs = purrr::map(results, "slides"),
-    errors = purrr::map_dfr(results, "errors")
+    slide_configs = results,
+    per_tabblad = config[tabbladen]
   )
 
 }
@@ -134,8 +138,6 @@ unnest_slide_config <- function(slides) {
     gesplitst <- dplyr::bind_rows(gesplitst, zonder[, names(gesplitst)])
   }
 
-  mismatches <- check_split_lengths(slides)
-
   slides_out <- gesplitst |>
     dplyr::arrange(.rij_id) |>
     dplyr::select(-.rij_id) |>
@@ -143,7 +145,7 @@ unnest_slide_config <- function(slides) {
       waarde = as.numeric(waarde),
       tijd_waarde = as.numeric(tijd_waarde)
     )
-  list(slides = slides_out, errors = mismatches)
+  slides_out
 
 }
 
@@ -165,7 +167,7 @@ split_count_row <- function(...) {
 # wordt door unnest() automatisch afgetild. Meerdere variabelen met één waarde blijft
 # een fout, omdat dat meestal een vergeten waarde aangeeft.
 # Geeft een tibble met afwijkingen terug (validate-config-formaat), of een lege tibble.
-check_split_lengths <- function(slides) {
+check_split_lengths <- function(slides, tabblad = NA_character_) {
 
   # alleen tekstkolommen zijn splitsbaar; een numerieke waarde telt als één element.
   tekst <- purrr::map_lgl(slides[c("variabele", "waarde")], is.character)
@@ -188,6 +190,7 @@ check_split_lengths <- function(slides) {
 
   lengths |>
     dplyr::transmute(
+      tabblad = tabblad,
       slide_id,
       placeholder_id,
       probleem = "aantal variabelen en waarden is niet gelijk",
@@ -228,6 +231,7 @@ validate_slide_configs <- function(slide_configs, required_columns = REQUIRED_SL
     slides |>
       dplyr::filter(!is.na(variabele), variabele != "", is.na(tijd_waarde)) |>
       dplyr::transmute(
+        tabblad = tabblad_id,
         slide_id,
         placeholder_id,
         variabele,

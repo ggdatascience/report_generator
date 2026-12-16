@@ -23,12 +23,9 @@ genereren. Deze repo is een rewrite van
 >     `Download ZIP`. Pak het ZIP bestand uit in de locatie van waaruit
 >     je wilt werken.
 > 2.  Open het bestand `report_generator.Rproj` en vervolgens het script
->     `main.R`. Voer de code in `main.R` eerst uit met de opgegeven
->     configuratie. Deze genereert op basis van nepdata een rapportage
->     en resultatentabel. Op deze manier kun je toetsen of het script
->     werkt. Doe hierna pas aanpassingen aan de Excel configuratie.
-> 3.  In de map `config` staat de standaard configuratie genaamd
->     `configuratie.xlsx`. Open dit bestand.
+>     `main.R`.
+> 3.  In de map `config` staat de configuratie
+>     `configuratie OKO figurenboek 2026.xlsx`. Open dit bestand.
 > 4.  Vul op het tabblad `rapportages` in welke rapportages (=
 >     figurenboeken) je wil aanmaken.
 > 5.  Vul op het tabblad `data` in welke databestand je gebruikt.
@@ -47,9 +44,7 @@ genereren. Deze repo is een rewrite van
 >     nummering in `slide_id` aanpassen.
 > 9.  Optionele aanpassing: Een deel van de grafiekinstellingen zijn
 >     aanpasbaar via het tabblad `weergave`.
-> 10. Open in de uitgepakte map het R Project file genaamd
->     `reports.Rproj`. Open nu vanuit R of vanuit diezelfde map het
->     hoofdscript `main.R`
+> 10. Open nu vanuit R of vanuit diezelfde map het hoofdscript `main.R`
 > 11. Voer de code in main.R uit.
 > 12. De figurenboeken worden opgeslagen in de map `output`.
 
@@ -73,7 +68,7 @@ genereren. Deze repo is een rewrite van
 | `rapportages` | `bestandsnaam_template` | Bestandsnaam voor het PowerPoint template (wordt opgehaald uit map templates/) |
 | `rapportages` | `tabblad_id` | Naam en sleutel van het tabblad waar de configuratie voor de slides in staat. Verschillende rapportages mogen dezelfde slideconfiguratie gebruiken. Je kunt ook verschillende slideconfiguraties toevoegen en gebruiken per rapportage. |
 | `data` | `data_id` | Unieke naam voor een databestand en sleutel voor koppeling met slideconfiguratie |
-| `data` | `bestandsnaam_data` | Bestandsnaam voor het databestand (wordt opgehaald uit map data/). Alleen `.sav` bestanden worden ondersteund |
+| `data` | `bestandsnaam_data` | Bestandsnaam voor het databestand, incl. extensie (wordt opgehaald uit map data/). Alleen `.sav` bestanden worden ondersteund |
 | `data` | `tijd_variabele` | Naam van de variabele met de tijdsaanduiding (meestal Onderzoeksjaar) |
 | `gebiedsniveaus` | `rapportage_id` | Unieke naam voor een rapportage en sleutel voor koppeling met rapportages |
 | `gebiedsniveaus` | `data_id` | Unieke naam voor een databestand en sleutel voor koppeling met data |

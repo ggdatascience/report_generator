@@ -24,6 +24,9 @@
 # VS Code
 .vscode/
 
+# Positron / Posit Assistant
+.posit/
+
 # produced vignettes
 vignettes/*.html
 vignettes/*.pdf
@@ -53,3 +56,9 @@ rsconnect/
 
 # Project .md files
 software_design_document.md
+
+# Gegenereerde rapportages en resultatentabellen
+output/
+
+# Excel lock bestanden
+~$*

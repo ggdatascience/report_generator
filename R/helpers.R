@@ -6,32 +6,35 @@ progress_step <- function(message) {
 
 get_required_variables <- function(config) {
 
+  # Kolommen die in de slide-configs aanwezig zijn; één slide-tabblad mag een kolom
+  # missen (dat meldt validate_slide_configs()), dus per tabblad afzonderlijk filteren
+  # houdt deze helper bruikbaar in losse aanroepen (bijv. test/error_cases.R).
   slide_vars <- purrr::map_dfr(
     get_slide_configs(config),
-    ~ dplyr::bind_rows(
-      dplyr::select(.x, data_id, variable = variabele),
-      dplyr::select(.x, data_id, variable = uitsplitsing_variabele),
-      dplyr::select(.x, data_id, variable = weegfactor_indicator)
-    )
+    ~ {
+      kolommen <- intersect(
+        c("variabele", "uitsplitsing_variabele", "weegfactor_indicator"),
+        names(.x)
+      )
+      purrr::map_df(kolommen, \(kolom) {
+        dplyr::select(.x, data_id, variable = all_of(kolom))
+      })
+    }
   )
   
+  # Variabele-kolommen per tabblad; ontbrekende kolommen worden overgeslagen,
+  # zodat deze helper ook bruikbaar is vóórdat assert_valid() faalt (bijv.
+  # test/error_cases.R, dat de fasen los aanroept).
+  var_kolom <- function(tabblad, kolom) {
+    if (is.null(tabblad) || !kolom %in% names(tabblad)) return(NULL)
+    dplyr::transmute(tabblad, data_id, variable = .data[[kolom]])
+  }
+
   dplyr::bind_rows(
-    dplyr::select(config$data,
-                  data_id,
-                  variable = tijd_variabele
-    ),
-    
+    var_kolom(config$data, "tijd_variabele"),
     slide_vars,
-    
-    dplyr::select(config$gebiedsniveaus,
-                  data_id,
-                  variable = gebied_variabele
-    ),
-    
-    dplyr::select(config$gebiedsniveaus,
-                  data_id,
-                  variable = weegfactor_gebied
-    )
+    var_kolom(config$gebiedsniveaus, "gebied_variabele"),
+    var_kolom(config$gebiedsniveaus, "weegfactor_gebied")
   ) |>
     dplyr::filter(!is.na(variable), variable != "") |>
     dplyr::distinct() |>
@@ -94,25 +97,6 @@ get_placeholder_data <- function(report_data, slide_config, slide_id, placeholde
 
   report_data |>
     dplyr::inner_join(slide_rows, by = c("variabele", "waarde", "uitsplitsing_variabele", "gebiedsniveau_id"))
-}
-
-# Toont alle data die voor een placeholder in de gegenereerde content wordt gebruikt.
-# Meeneem barend: weergave-instellingen (type, limiet_y_as, ...) voor dezelfde placeholder.
-get_content_data <- function(config, results, report_id, slide_id, placeholder_id) {
-
-  report_row <- get_report_config(config, report_id)
-  slide_config <- get_slide_config_by_tab(config, report_row$tabblad_id)
-  report_data <- get_report_data(results, config$gebiedsniveaus, report_id)
-
-  data <- get_placeholder_data(report_data, slide_config, slide_id, placeholder_id)
-
-  list(data = data, weergave = get_placeholder_weergave(config, report_row, slide_id, placeholder_id))
-}
-
-get_placeholder_weergave <- function(config, report_row, slide_id, placeholder_id) {
-
-  config$weergave |>
-    dplyr::filter(tabblad_id == report_row$tabblad_id, slide_id == slide_id, placeholder_id == placeholder_id)
 }
 
 # Placeholder-rijen gekoppeld aan weergave-instellingen, met standaardwaarden voor ontbrekende rijen.
