@@ -6,6 +6,7 @@ genereren. Deze repo is een rewrite van
 
 > [!IMPORTANT]
 > - Dit script gaat ervan uit dat je de landelijke indicator- en OKO SPPS-syntaxen over je databestand hebt gerund.
+> - In de configuratie wordt verwezen naar een variabele `club_twee_keer_pw` (Gaat minstens 2 keer per week naar een club) maar deze wordt niet aangemaakt in de landelijke syntaxen. Wil je dat deze wel wordt uitgedraaid maak deze dan eerst aan in je databestand.
 > - Dubbelcheck altijd je output (eventueel steekproefsgewijs) met bijvoorbeeld SPSS output.
 
 > [!TIP]

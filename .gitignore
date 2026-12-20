@@ -62,3 +62,6 @@ output/
 
 # Excel lock bestanden
 ~$*
+
+# Agent files
+.agents/
