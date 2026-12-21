@@ -215,7 +215,7 @@ oko <- data.frame(
   LBLBK3S11 = binair('Gaat minstens 1 keer per week naar een sportclub', p_ja = 0.40),
   SOVBK3A2 = binair('Gaat minstens 1 keer per week naar een andere club', p_ja = 0.35),
   SOVBK3S25 = binair('Doet minimaal 1 keer per week een activiteit bij een club', p_ja = 0.50),
-  club_twee_keer_pw = binair('Gaat minstens 2 keer per week naar een club', p_ja = 0.22),
+  SOVBK3A3= binair('Gaat minstens 2 keer per week naar een club', p_ja = 0.22),
   SOVBK3A6 = binair('Ziet de trainer of coach drinken, roken of vapen (sport)', p_ja = 0.30),
   SOVBK3A9 = binair('Ziet de begeleider of docent drinken, roken of vapen (andere club)', p_ja = 0.25),
 
