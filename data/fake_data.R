@@ -221,13 +221,13 @@ oko <- data.frame(
 
   # Frequenties (niet binair) ----------------------------------------------
   LBLBK325 = multicategorie(
-    waarden = 0:5, kansen = c(0.35, 0.20, 0.18, 0.12, 0.08, 0.06),
-    labels = c("0 dagen", "1 dag", "2 dagen", "3 dagen", "4 dagen", "5+ dagen"),
+    waarden = 1:6, kansen = c(0.35, 0.20, 0.18, 0.12, 0.08, 0.06),
+    labels = c("(Bijna) nooit", "Minder dan 1 dag per week", "1 dag per week", "2 of 3 dagen per week", "4, 5 of 6 dagen per week", "Elke dag"),
     label = 'Frequentie dagen per week sporten'),
 
   SOVBK303 = multicategorie(
-    waarden = 0:5, kansen = c(0.45, 0.20, 0.15, 0.10, 0.06, 0.03),
-    labels = c("0 dagen", "1 dag", "2 dagen", "3 dagen", "4 dagen", "5+ dagen"),
+    waarden = 1:6, kansen = c(0.45, 0.20, 0.15, 0.10, 0.06, 0.03),
+    labels = c("(Bijna) nooit", "Minder dan 1 dag per week", "1 dag per week", "2 of 3 dagen per week", "4, 5 of 6 dagen per week", "Elke dag"),
     label = 'Frequentie dagen per week naar een andere club')
 )
 
