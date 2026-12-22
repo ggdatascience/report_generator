@@ -69,7 +69,7 @@ oko <- data.frame(
 
   # Middelen ---------------------------------------------------------------
   LBAGK3S20 = binair('Heeft in de laatste 4 weken alcohol gedronken', p_ja = 0.55),
-  LBAGK3S27 = binair('Was in de laatste 4 weken dronken of aangeschoten', p_ja = 0.50),
+  LBAGK3S17 = binair('Was in de laatste 4 weken dronken of aangeschoten', p_ja = 0.50),
   LBAGK3S21 = binair('Heeft in de laatste 4 weken binge gedronken', p_ja = 0.28),
 
   # Slide 4: waar drink je meestal (tien categorieën, één per variabele)
